@@ -63,6 +63,7 @@
 <main id="top">
   <!-- ==================== HERO ==================== -->
   <section class="hero">
+    <div class="ult-aurora-lights" id="ultAuroraLights" aria-hidden="true"></div>
     <canvas id="ultCanvas" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="hero-grid">
@@ -85,7 +86,7 @@
           </ul>
           <div class="hero-cta">
             <button type="button" class="btn btn-gold btn-lg" data-plan="trial" data-i18n="hero.cta1">Dùng thử 3 ngày miễn phí →</button>
-            <a class="btn btn-ghost btn-lg" href="#cau-hinh" data-i18n="hero.cta2">Gợi ý cấu hình Preset ↓</a>
+            <a class="btn btn-ghost btn-lg" href="#cinema-replay" data-i18n="hero.cta2">Xem Cinema Replay ↓</a>
           </div>
           <div class="hero-trust mono">
             <span data-i18n="hero.t1">✓ Xác nhận khi đóng nến (No-Repaint)</span>
@@ -95,6 +96,8 @@
         </div>
 
         <div class="hero-stage">
+          <div class="ult-sat tl" aria-hidden="true"><span class="sd"></span>⚡ ENTRY HIGHLIGHT · 1ST BREAK + B1</div>
+          <div class="ult-sat br" aria-hidden="true"><span class="sd gold"></span>⛈ KUMO STORM FILTER · T-SL2 GUARD</div>
           <div class="fusion-term">
             <div class="ft-bar">
               <div class="ft-title"><span class="pulse-dot"></span><span class="mono">KZ AURORA × BABYBUMP V1.0</span></div>
@@ -115,6 +118,16 @@
     </div>
   </section>
 
+  <!-- ==================== QUICK JUMP BAR ==================== -->
+  <nav class="ult-quick" aria-label="Lối tắt nhanh">
+    <a href="#cinema-replay">🎬 Cinema Replay</a>
+    <a href="#hop-nhat">👑 Hợp nhất 2 lõi</a>
+    <a href="#presets">🎛️ 4 Master Presets</a>
+    <a href="#cau-hinh">⚙️ Gợi ý cấu hình</a>
+    <a href="#so-sanh">⚖️ So sánh gói</a>
+    <button type="button" class="hot" data-plan="trial">⚡ Dùng thử 3 ngày free</button>
+  </nav>
+
   <!-- ==================== LIVE TICKER ==================== -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
@@ -132,6 +145,105 @@
       <span class="tk">📡 <b>CFD AUTO-FUTURES VOLUME</b> · XAU→GC1! · US100→NQ1! · US500→ES1!</span>
     </div>
   </div>
+
+  <!-- ==================== REMOTION-STYLE CINEMA REPLAY & LIVE NEON ENGINE ==================== -->
+  <section class="sec alt" id="cinema-replay">
+    <div class="wrap">
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="kpi-val"><em class="cnt" data-to="2" data-suf=" Lõi">2 Lõi</em></div><div class="kpi-lbl">AURORA PRO × BABYBUMP</div></div>
+        <div class="kpi-box"><div class="kpi-val"><em class="cnt" data-to="4" data-suf=" Setup">4 Setup</em></div><div class="kpi-lbl">Nhồi lệnh DUAL-1234</div></div>
+        <div class="kpi-box"><div class="kpi-val"><em class="cnt" data-to="60" data-suf="%">60%</em> @+1R</div><div class="kpi-lbl">Chốt sớm → dời BE</div></div>
+        <div class="kpi-box"><div class="kpi-val"><em class="cnt" data-to="9" data-suf=" MTF">9 MTF</em></div><div class="kpi-lbl">Đồng thuận đa khung</div></div>
+        <div class="kpi-box"><div class="kpi-val"><em class="cnt" data-to="100" data-suf="%">100%</em></div><div class="kpi-lbl">Đóng nến No-Repaint</div></div>
+      </div>
+
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="cine.eyebrow">🎬 Cinema Motion Replay · Tua từng cây nến</span>
+        <h2 data-i18n="cine.title">Trải Nghiệm Hai Lõi Hợp Nhất Hoạt Động Theo Thời Gian Thực</h2>
+        <p data-i18n="cine.sub">Bấm <strong>▶ Tự động chạy</strong> hoặc kéo thanh timeline để xem cách ULTIMATE khóa vùng bão ⛈, quét thanh khoản SMC, đánh sáng cột Entry Highlight, nhồi 4 lệnh DUAL-1234 và bảo vệ vốn bằng Guard line T-SL2.</p>
+      </div>
+
+      <div class="cinema-top-bar">
+        <div class="cinema-tabs" role="tablist" aria-label="Chọn kịch bản Cinema Replay">
+          <button type="button" class="cinema-tab" role="tab" data-csc="A" aria-selected="true">👑 Sóng Hợp Nhất · +6.4R<small>Storm ⛈ → SMC OB → 1st Break → B1–B3</small></button>
+          <button type="button" class="cinema-tab" role="tab" data-csc="B" aria-selected="false">🛡 Guard Line Cắt Sớm · -0.35R<small>Đảo chiều tức thì → T-SL2 thoát trước SL gốc</small></button>
+          <button type="button" class="cinema-tab" role="tab" data-csc="C" aria-selected="false">⛈ Vùng Bão Khóa Sideway · 0.0R<small>Chặn đứng 4 pha phá vỡ giả · bảo vệ Daily Loss</small></button>
+        </div>
+
+        <div class="neon-switcher" role="group" aria-label="Kenvin Neon Visual Engine">
+          <span class="ns-lbl">Kenvin Neon</span>
+          <button type="button" class="neon-chip active" data-neon-pick="gold"><i style="background:#f3be62"></i>Gold</button>
+          <button type="button" class="neon-chip" data-neon-pick="aqua"><i style="background:#38bdf8"></i>Aqua</button>
+          <button type="button" class="neon-chip" data-neon-pick="violet"><i style="background:#c084fc"></i>Violet</button>
+          <button type="button" class="neon-chip" data-neon-pick="emerald"><i style="background:#00e676"></i>Emerald</button>
+        </div>
+      </div>
+
+      <div class="cinema-grid">
+        <div class="cinema-stage">
+          <div class="cinema-head">
+            <div class="cinema-meta"><span class="pulse-dot"></span><span id="cineSym">XAUUSD · M5 · ULTIMATE COMMERCIAL V1.0</span></div>
+            <span class="cinema-status clear" id="cineStatus">☀ TRỜI QUANG · BUY ZONE</span>
+          </div>
+          <div class="cinema-canvas" id="cineSvg"></div>
+          <div class="cinema-timeline">
+            <div class="cinema-ctrl-row">
+              <div class="cinema-btns">
+                <button type="button" class="btn btn-gold btn-sm" id="cinePlay">▶ Tự động chạy</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cinePrev">◀ Trước</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cineNext">Tiếp ▶</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cineAll">Xem hết</button>
+              </div>
+              <div class="cinema-legend">
+                <span><i style="background:var(--neon-b)"></i>T-SL1 Trailing</span>
+                <span><i style="background:repeating-linear-gradient(90deg,var(--neon-a) 0 4px,transparent 4px 7px)"></i>T-SL2 Guard</span>
+                <span><i style="background:rgba(167,139,250,0.7);height:8px"></i>SMC OB</span>
+                <span><i style="background:rgba(148,163,184,0.65);height:8px"></i>Mây Bão ⛈</span>
+              </div>
+            </div>
+            <div class="cinema-play-bar" id="cineBar" title="Bấm để tua nhanh">
+              <div class="cinema-play-fill" id="cineBarFill"></div>
+            </div>
+            <div class="cinema-dots" id="cineDots"></div>
+          </div>
+        </div>
+
+        <div class="cinema-panel">
+          <div class="cinema-story">
+            <span class="cinema-k" id="cineK">BƯỚC 1 / 8 · KHỞI TẠO</span>
+            <h3 id="cineTitle">Đang tải kịch bản...</h3>
+            <p id="cineDesc"></p>
+          </div>
+
+          <div class="cinema-meters">
+            <div class="meter-card">
+              <span>Family Score</span>
+              <b id="cineFam">0 / 100</b>
+              <div class="meter-bar"><i id="cineFamBar" style="width:0%"></i></div>
+            </div>
+            <div class="meter-card">
+              <span>BabyBump</span>
+              <b id="cineBb">0 / 100</b>
+              <div class="meter-bar"><i id="cineBbBar" style="width:0%"></i></div>
+            </div>
+            <div class="meter-card">
+              <span>Live PnL</span>
+              <b id="cineR">0.00R</b>
+              <div class="meter-bar"><i id="cineRBar" style="width:0%"></i></div>
+            </div>
+          </div>
+
+          <div class="cinema-ledger">
+            <div class="cinema-ledger-head">
+              <span>Nhật ký lệnh đồng bộ</span>
+              <span id="cineLedgerCnt">0 sự kiện</span>
+            </div>
+            <div class="ledger-rows" id="cineLedger"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==================== SECTION 1: DUAL-ENGINE FUSION ==================== -->
   <section class="sec" id="hop-nhat">
@@ -506,6 +618,21 @@
     </div>
   </div>
 </div>
+
+<!-- ==================== FLOATING SCROLL CRAFT CINEMA DOCK ==================== -->
+<aside class="ult-dock" id="ultDock" aria-label="Điều hướng nhanh theo cuộn trang">
+  <span class="ult-dock-pct" id="ultDockPct">00%</span>
+  <nav class="ult-dock-links" id="ultDockLinks">
+    <a href="#top" class="on">Hero</a>
+    <a href="#cinema-replay">Cinema</a>
+    <a href="#hop-nhat">2 Lõi</a>
+    <a href="#presets">Presets</a>
+    <a href="#cau-hinh">Cấu hình</a>
+    <a href="#so-sanh">So sánh</a>
+    <a href="#bang-gia">Giá</a>
+  </nav>
+  <button type="button" class="ult-dock-top" id="ultDockTop" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+</aside>
 
 <script src="assets/app.js"></script>
 </body>

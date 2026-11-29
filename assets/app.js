@@ -79,6 +79,9 @@
     's5.sub': 'Start with a 3-day free trial on your own TradingView chart before choosing a membership plan.',
     's6.eyebrow': '06 · Frequently Asked Questions',
     's6.title': 'Everything You Need to Know About ULTIMATE V1.0',
+    'cine.eyebrow': '🎬 Cinema Motion Replay · Candle-by-Candle',
+    'cine.title': 'Watch Both Engines Work Together in Real Time',
+    'cine.sub': 'Press Auto-Play or scrub the timeline to see how ULTIMATE locks out Storm Zones ⛈, sweeps SMC liquidity, illuminates Entry Background Highlight, scales 4 DUAL-1234 positions, and protects capital with T-SL2 Guard.',
     'ft.desc': 'Technical analysis &amp; trading intelligence indicator on TradingView — not investment advice. Financial trading carries risk of capital loss.'
   };
 
@@ -544,18 +547,579 @@
       sec.addEventListener('pointerleave', () => orb.classList.remove('is-active'), { passive: true });
     });
 
-    document.querySelectorAll('.card').forEach((c) => {
+    document.querySelectorAll('.card, .price-card').forEach((c) => {
       c.classList.add('holo');
-      let raf = 0, mx = 0, my = 0;
+      let raf = 0, mx = 0, my = 0, rx = 0, ry = 0;
       c.addEventListener('pointermove', (e) => {
         const r = c.getBoundingClientRect();
         mx = e.clientX - r.left; my = e.clientY - r.top;
+        ry = ((mx / r.width) - 0.5) * 5.5;
+        rx = (0.5 - (my / r.height)) * 4.5;
         if (!raf) raf = requestAnimationFrame(() => {
           raf = 0;
+          c.classList.add('tilt-on');
           c.style.setProperty('--mx', mx + 'px');
           c.style.setProperty('--my', my + 'px');
+          c.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+          c.style.setProperty('--ry', ry.toFixed(2) + 'deg');
         });
       }, { passive: true });
+      c.addEventListener('pointerleave', () => {
+        c.classList.remove('tilt-on');
+        c.style.setProperty('--rx', '0deg');
+        c.style.setProperty('--ry', '0deg');
+      }, { passive: true });
     });
+  }
+
+  /* ============================================================
+     8. HERO VOLUMETRIC AURORA PARALLAX & SCROLL CRAFT CINEMA DOCK
+     ============================================================ */
+  const $ = (s, p = document) => p.querySelector(s);
+  const $$ = (s, p = document) => Array.from(p.querySelectorAll(s));
+  const auroraLights = $('#ultAuroraLights');
+  const dock = $('#ultDock');
+  const dockPct = $('#ultDockPct');
+  const dockTop = $('#ultDockTop');
+  const dockLinks = $$('#ultDockLinks a');
+  const dockSections = dockLinks
+    .map((a) => ({ a, el: $(a.getAttribute('href')) }))
+    .filter((x) => x.el);
+
+  const hideZones = ['#bang-gia', 'footer'].map((s) => $(s)).filter(Boolean);
+
+  const updateScrollCraft = () => {
+    const sy = scrollY;
+    const maxS = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const pct = Math.min(100, Math.max(0, Math.round((sy / maxS) * 100)));
+
+    if (auroraLights && !prefersRed && sy < innerHeight * 1.4) {
+      auroraLights.style.transform = `translate3d(0, ${(sy * 0.16).toFixed(1)}px, 0)`;
+    }
+    if (dockPct) dockPct.textContent = String(pct).padStart(2, '0') + '%';
+
+    if (dock) {
+      let shouldHide = sy < 180;
+      for (const z of hideZones) {
+        const r = z.getBoundingClientRect();
+        if (r.top < innerHeight - 60 && r.bottom > 40) { shouldHide = true; break; }
+      }
+      dock.classList.toggle('hidden', shouldHide);
+
+      let active = dockSections[0];
+      for (const item of dockSections) {
+        if (item.el.getBoundingClientRect().top <= innerHeight * 0.36) active = item;
+      }
+      dockSections.forEach((item) => item.a.classList.toggle('on', item === active));
+    }
+  };
+  addEventListener('scroll', updateScrollCraft, { passive: true });
+  updateScrollCraft();
+  dockTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ============================================================
+     9. ANIMATED KPI COUNTERS ON SCROLL
+     ============================================================ */
+  const cntEls = $$('.cnt[data-to]');
+  if (cntEls.length && 'IntersectionObserver' in window && !prefersRed) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        const target = parseFloat(el.dataset.to || '0');
+        const suf = el.dataset.suf || '';
+        const t0 = performance.now();
+        const dur = 850;
+        const tick = (now) => {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(target * ease) + suf;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suf;
+        };
+        requestAnimationFrame(tick);
+        cio.unobserve(el);
+      });
+    }, { threshold: 0.3 });
+    cntEls.forEach((el) => cio.observe(el));
+  }
+
+  /* ============================================================
+     10. KENVIN NEON LIVE VISUAL ENGINE SWITCHER
+     ============================================================ */
+  const NEON_PALETTES = {
+    gold:    { a: '#F3BE62', b: '#00E676', c: '#A78BFA', cloud: 'rgba(0,230,118,0.18)', hl: 'rgba(0,230,118,0.16)' },
+    aqua:    { a: '#38BDF8', b: '#2DD4BF', c: '#818CF8', cloud: 'rgba(56,189,248,0.20)', hl: 'rgba(45,212,191,0.18)' },
+    violet:  { a: '#C084FC', b: '#F472B6', c: '#38BDF8', cloud: 'rgba(192,132,252,0.20)', hl: 'rgba(244,114,182,0.18)' },
+    emerald: { a: '#00E676', b: '#34D399', c: '#FB7185', cloud: 'rgba(0,230,118,0.22)', hl: 'rgba(52,211,153,0.18)' }
+  };
+  let activeNeon = 'gold';
+
+  /* ============================================================
+     11. REMOTION-STYLE INTERACTIVE CINEMA REPLAY ENGINE
+     ============================================================ */
+  const cineSvg = $('#cineSvg');
+  if (cineSvg) {
+    const SCENARIOS = {
+      A: {
+        sym: 'XAUUSD · M5 · ULTIMATE COMMERCIAL V1.0',
+        bars: [
+          // [open, high, low, close, tsl1, tsl2, storm]
+          [42, 46, 39, 43, 38, 45, true],
+          [43, 45, 40, 41, 38, 45, true],
+          [41, 44, 38, 42, 38, 44, true],
+          [42, 44, 34, 41, 37, 43, true],  // SMC Sweep
+          [41, 49, 40, 48, 39, 44, false], // 1st Break + B1
+          [48, 53, 46, 52, 41, 46, false],
+          [52, 55, 48, 50, 43, 47, false],
+          [50, 58, 49, 57, 45, 50, false], // B2
+          [57, 62, 55, 61, 48, 53, false], // TP1 @1R
+          [61, 64, 57, 59, 50, 55, false],
+          [59, 68, 58, 67, 53, 58, false], // SUNNY
+          [67, 74, 65, 73, 56, 62, false], // B3
+          [73, 80, 71, 79, 60, 66, false],
+          [79, 85, 76, 83, 64, 71, false],
+          [83, 84, 72, 74, 66, 76, false], // Guard cut
+          [74, 76, 68, 70, 66, 75, false]
+        ],
+        ob: { x0: 2, x1: 6, yTop: 43, yBot: 35 },
+        steps: [
+          {
+            bars: 4, status: 'storm', statusTxt: '⛈ VÙNG BÃO · NO TRADE',
+            k: 'BƯỚC 1 / 8 · LỌC VÙNG BÃO KUMO',
+            t: 'Mây Kumo chuyển xám — Khóa 100% tín hiệu sideway',
+            d: 'Giá kẹt giữa 2 đường Trailing T-SL1 & T-SL2. Mây bão tự động kích hoạt nhãn ⛈ NO TRADE, chặn đứng mọi lệnh nhiễu trước khi cá mập quét thanh khoản.',
+            fam: 34, bb: 28, r: '0.00R', rPct: 0,
+            marks: [{ i: 2, type: 'storm', lbl: '⛈ NO TRADE' }],
+            ledger: [{ tag: 'KUMO', act: 'Phát hiện sideway — khóa toàn bộ tín hiệu', r: '0.00R', cls: 'neu' }]
+          },
+          {
+            bars: 5, status: 'clear', statusTxt: '☀ TRỜI QUANG · SMC SWEEP',
+            k: 'BƯỚC 2 / 8 · SMC SWEEP + 1ST BREAK + B1',
+            t: 'Quét râu Liquidity OB → Nổ 1st BREAK đồng thuận Setup B1',
+            d: 'Nến #4 quét râu dưới Order Block rồi rút chân. Nến #5 đóng cửa vượt cả T-SL1 & T-SL2: cột Entry Background Highlight phát sáng, kích hoạt đồng thời AURORA 1st BREAK & BABYBUMP B1.',
+            fam: 82, bb: 79, r: '+0.20R', rPct: 12,
+            marks: [{ i: 3, type: 'smc', lbl: 'SMC SWEEP' }, { i: 4, type: 'entry', lbl: '⚡ 1st BREAK · B1' }],
+            ledger: [
+              { tag: 'SMC OB', act: 'Quét thanh khoản đáy vùng cầu H1', r: 'VALID', cls: 'neu' },
+              { tag: 'B1 + BRK', act: 'Vào lệnh #1 (SL tại T-SL1 · Guard T-SL2)', r: 'OPEN', cls: 'pos' }
+            ]
+          },
+          {
+            bars: 8, status: 'clear', statusTxt: '☀ TRỜI QUANG · PYRAMID #2',
+            k: 'BƯỚC 3 / 8 · NHỒI LỆNH SETUP B2',
+            t: 'Nhịp hồi nhẹ chạm mây xanh → Nhồi thêm vị thế B2',
+            d: 'Giá giữ vững phía trên Mây Kumo xanh và không vi phạm Guard line. Động lượng bật lại kích hoạt Setup B2 (lệnh #2) với SL tự động nâng lên theo đường Trailing.',
+            fam: 86, bb: 84, r: '+1.10R', rPct: 24,
+            marks: [{ i: 4, type: 'entry', lbl: '⚡ B1' }, { i: 7, type: 'entry', lbl: 'B2 · 84' }],
+            ledger: [
+              { tag: 'B1 + BRK', act: 'Lệnh #1 đang gồng lãi +0.9R', r: '+0.90R', cls: 'pos' },
+              { tag: 'SETUP B2', act: 'Nhồi lệnh #2 thuận Mây Kumo xanh', r: '+0.20R', cls: 'pos' }
+            ]
+          },
+          {
+            bars: 9, status: 'clear', statusTxt: '☀ TRỜI QUANG · CHỐT 60% @ +1R',
+            k: 'BƯỚC 4 / 8 · KHÓA RỦI RO TỰ ĐỘNG',
+            t: 'Chạm mốc +1R → Chốt 60% khối lượng & dời SL về hòa vốn',
+            d: 'Hệ thống phát tín hiệu ◆ TP1 cho lệnh #1: thu về 60% lợi nhuận chắc chắn và dời Stop Loss phần 40% runner về hòa vốn (BE). Từ đây lệnh không còn rủi ro mất vốn.',
+            fam: 88, bb: 87, r: '+1.85R', rPct: 36,
+            marks: [{ i: 4, type: 'entry', lbl: 'B1' }, { i: 7, type: 'entry', lbl: 'B2' }, { i: 8, type: 'tp', lbl: '◆ 60% @1R → BE' }],
+            ledger: [
+              { tag: 'TP1 B1', act: 'Chốt 60% @ +1R · dời SL về Breakeven', r: '+0.60R', cls: 'pos' },
+              { tag: 'B1+B2', act: '40% Runner B1 + Lệnh B2 tiếp tục chạy', r: '+1.25R', cls: 'pos' }
+            ]
+          },
+          {
+            bars: 11, status: 'clear', statusTxt: '☀ TRỜI QUANG · AURORA SUNNY',
+            k: 'BƯỚC 5 / 8 · TIẾP DIỄN AURORA SUNNY',
+            t: 'Bật nến động lượng mạnh — Kích hoạt nhãn ☀ SUNNY',
+            d: 'Lõi AURORA PRO V15.4 xác nhận Family Score 91/100 + 8/9 khung MTF đồng thuận tăng, phát tín hiệu ☀ SUNNY gia tăng vị thế #3 giữa sóng chính.',
+            fam: 91, bb: 89, r: '+3.10R', rPct: 54,
+            marks: [{ i: 4, type: 'entry', lbl: 'B1' }, { i: 7, type: 'entry', lbl: 'B2' }, { i: 8, type: 'tp', lbl: '◆ TP1' }, { i: 10, type: 'sunny', lbl: '☀ SUNNY · 91' }],
+            ledger: [
+              { tag: 'TP1 B1', act: 'Đã khóa 60% @ +1R + BE', r: '+0.60R', cls: 'pos' },
+              { tag: 'TP1 B2', act: 'Chốt 60% lệnh B2 @ +1R → BE', r: '+0.60R', cls: 'pos' },
+              { tag: '☀ SUNNY', act: 'Vào lệnh #3 theo xung lực tổ chức', r: '+1.90R', cls: 'pos' }
+            ]
+          },
+          {
+            bars: 12, status: 'clear', statusTxt: '☀ TRỜI QUANG · FULL 4 POSITIONS',
+            k: 'BƯỚC 6 / 8 · NHỒI ĐỦ 4 NHỊP DUAL-1234',
+            t: 'Setup B3 xác nhận — Mở tối đa 4 vị thế có kỷ luật',
+            d: 'Cả 4 lệnh đều có SL riêng biệt bám sát đường Trailing. Rủi ro tổng vẫn luôn nằm trong giới hạn vì lệnh #1 & #2 đã về hòa vốn.',
+            fam: 93, bb: 92, r: '+4.45R', rPct: 72,
+            marks: [{ i: 4, type: 'entry', lbl: 'B1' }, { i: 7, type: 'entry', lbl: 'B2' }, { i: 10, type: 'sunny', lbl: '☀ SUNNY' }, { i: 11, type: 'entry', lbl: 'B3 · 92' }],
+            ledger: [
+              { tag: 'B1+B2', act: 'Runner 40% gồng trọn xu hướng', r: '+2.35R', cls: 'pos' },
+              { tag: '☀ SUNNY', act: 'Chốt 60% @ +1R → BE', r: '+1.20R', cls: 'pos' },
+              { tag: 'SETUP B3', act: 'Lệnh #4 bứt phá đỉnh mới', r: '+0.90R', cls: 'pos' }
+            ]
+          },
+          {
+            bars: 14, status: 'clear', statusTxt: '☀ TRỜI QUANG · RUNNER TRAILING',
+            k: 'BƯỚC 7 / 8 · GỒNG SÓNG BÁM T-SL2',
+            t: 'T-SL1 & Guard line T-SL2 đồng loạt dâng cao khóa lãi',
+            d: 'Mây Kumo mở rộng cực đại, 2 đường Trailing tự động nâng sàn bảo vệ lên sát chân nến tăng — bảo toàn hơn 80% lợi nhuận mở của cả chuỗi 4 lệnh.',
+            fam: 90, bb: 88, r: '+6.95R', rPct: 96,
+            marks: [{ i: 4, type: 'entry', lbl: 'B1' }, { i: 7, type: 'entry', lbl: 'B2' }, { i: 10, type: 'sunny', lbl: '☀ SUNNY' }, { i: 11, type: 'entry', lbl: 'B3' }],
+            ledger: [
+              { tag: '4 LỆNH', act: 'Tất cả vị thế đang có SL dương khóa lãi', r: '+6.95R', cls: 'pos' },
+              { tag: 'JSON V16', act: 'Bắn webhook UPDATE_STOP liên tục', r: 'SYNCED', cls: 'neu' }
+            ]
+          },
+          {
+            bars: 16, status: 'exit', statusTxt: '✕ GUARD EXIT · KHÓA +6.40R',
+            k: 'BƯỚC 8 / 8 · THOÁT TOÀN BỘ TẠI GUARD LINE',
+            t: 'Nến đóng cắt ngược T-SL2 → Thoát sạch 4 lệnh, khóa +6.40R',
+            d: 'Ngay khi nến #15 đóng cửa dưới đường nét chấm T-SL2, hệ thống phát dấu ✕ GUARD EXIT và bắn JSON CLOSE đóng toàn bộ chuỗi lệnh trước khi giá rơi sâu về T-SL1.',
+            fam: 61, bb: 52, r: '+6.40R', rPct: 100,
+            marks: [{ i: 4, type: 'entry', lbl: 'B1' }, { i: 7, type: 'entry', lbl: 'B2' }, { i: 10, type: 'sunny', lbl: '☀ SUNNY' }, { i: 11, type: 'entry', lbl: 'B3' }, { i: 14, type: 'exit', lbl: '✕ GUARD +6.4R' }],
+            ledger: [
+              { tag: 'B1 (1st)', act: '60% @+1R + 40% Runner thoát tại T-SL2', r: '+2.30R', cls: 'pos' },
+              { tag: 'B2', act: '60% @+1R + 40% Runner thoát tại T-SL2', r: '+1.85R', cls: 'pos' },
+              { tag: '☀ SUNNY', act: 'Chốt gọn tại Guard line', r: '+1.40R', cls: 'pos' },
+              { tag: 'B3', act: 'Thoát nhanh khi đảo chiều', r: '+0.85R', cls: 'pos' }
+            ]
+          }
+        ]
+      },
+      B: {
+        sym: 'US100 · M1 · T-SL2 GUARD PROTECTION',
+        bars: [
+          [44, 47, 42, 46, 39, 43, false],
+          [46, 51, 45, 50, 40, 45, false],
+          [50, 57, 49, 56, 42, 49, false], // Entry B1
+          [56, 59, 53, 54, 42, 50, false],
+          [54, 55, 47, 48, 42, 50, false], // Guard cut!
+          [48, 50, 41, 42, 42, 49, false], // Would hit T-SL1 (-1R)
+          [42, 44, 34, 36, 46, 41, false],
+          [36, 39, 31, 33, 45, 39, false]
+        ],
+        ob: null,
+        steps: [
+          {
+            bars: 3, status: 'clear', statusTxt: '☀ TRỜI QUANG · ENTRY B1',
+            k: 'BƯỚC 1 / 4 · VÀO LỆNH ĐÚNG QUY TẮC',
+            t: 'Bứt phá khỏi Mây Kumo — Mở lệnh B1 với SL tại T-SL1',
+            d: 'Nến #3 đóng cửa xanh dứt khoát trên cả 2 đường Trailing. Lệnh B1 mở với rủi ro chuẩn 1R tại đường T-SL1 (xa hơn) và đường bảo vệ Guard line T-SL2 bám sát ngay dưới chân nến.',
+            fam: 76, bb: 74, r: '0.00R', rPct: 10,
+            marks: [{ i: 2, type: 'entry', lbl: '⚡ B1 ENTRY' }],
+            ledger: [{ tag: 'SETUP B1', act: 'Mở lệnh Long · SL gốc T-SL1 (-1.0R)', r: 'OPEN', cls: 'neu' }]
+          },
+          {
+            bars: 4, status: 'clear', statusTxt: '⚠ ĐỘNG LƯỢNG SUY YẾU',
+            k: 'BƯỚC 2 / 4 · ÁP LỰC BÁN XUẤT HIỆN',
+            t: 'Giá chững lại ngay sau nến Entry — Không nhồi thêm lệnh',
+            d: 'Nến #4 tạo râu trên và đóng đỏ. Hệ thống giữ kỷ luật tuyệt đối: không bao giờ trung bình giá lỗ, chờ kiểm tra phản ứng tại đường Guard line T-SL2.',
+            fam: 58, bb: 54, r: '-0.12R', rPct: 18,
+            marks: [{ i: 2, type: 'entry', lbl: 'B1' }],
+            ledger: [{ tag: 'SETUP B1', act: 'Đang theo dõi sát đường Guard T-SL2', r: '-0.12R', cls: 'neg' }]
+          },
+          {
+            bars: 5, status: 'exit', statusTxt: '✕ GUARD EXIT · CẮT SỚM -0.35R',
+            k: 'BƯỚC 3 / 4 · T-SL2 CẮT LỖ SỚM',
+            t: 'Nến đóng xuyên T-SL2 → Thoát ngay ở -0.35R thay vì -1.0R',
+            d: 'Thay vì ngồi nhìn lệnh thua trọn -1.0R ở T-SL1, Guard line phát dấu ✕ đỏ ngay khi nến đóng cắt ngược. Tiết kiệm 65% rủi ro cho tài khoản Prop Firm.',
+            fam: 41, bb: 36, r: '-0.35R', rPct: 35,
+            marks: [{ i: 2, type: 'entry', lbl: 'B1' }, { i: 4, type: 'exit', lbl: '✕ GUARD -0.35R' }],
+            ledger: [{ tag: '✕ GUARD', act: 'Cắt lỗ sớm tại T-SL2 (tiết kiệm 0.65R)', r: '-0.35R', cls: 'neg' }]
+          },
+          {
+            bars: 8, status: 'storm', statusTxt: '🛡 BẢO TOÀN DAILY LOSS',
+            k: 'BƯỚC 4 / 4 · GIÁ RƠI THẲNG QUA SL GỐC',
+            t: 'Thị trường sập mạnh — Tài khoản đã đứng ngoài an toàn',
+            d: 'Chỉ 2 nến sau đó giá đâm thủng T-SL1 và lao dốc. Nhờ Guard line T-SL2, bạn chỉ mất 0.35R nhỏ và còn nguyên tâm lý + hạn mức Daily Loss cho cơ hội tiếp theo.',
+            fam: 28, bb: 24, r: '-0.35R', rPct: 35,
+            marks: [{ i: 2, type: 'entry', lbl: 'B1' }, { i: 4, type: 'exit', lbl: '✕ GUARD -0.35R' }],
+            ledger: [
+              { tag: '✕ GUARD', act: 'Đã đóng sớm ở nến #5', r: '-0.35R', cls: 'neg' },
+              { tag: 'TIẾT KIỆM', act: 'Tránh được cú sập -1.00R ở T-SL1', r: '+0.65R', cls: 'pos' }
+            ]
+          }
+        ]
+      },
+      C: {
+        sym: 'BTCUSDT · M5 · KUMO STORM LOCKOUT',
+        bars: [
+          [52, 58, 49, 55, 46, 57, true],
+          [55, 57, 47, 49, 46, 57, true],
+          [49, 56, 48, 54, 46, 56, true],
+          [54, 56, 46, 48, 46, 56, true],
+          [48, 55, 47, 53, 46, 55, true],
+          [53, 55, 45, 47, 46, 55, true],
+          [47, 54, 46, 52, 46, 55, true],
+          [52, 54, 46, 49, 46, 55, true]
+        ],
+        ob: null,
+        steps: [
+          {
+            bars: 3, status: 'storm', statusTxt: '⛈ VÙNG BÃO · NO TRADE',
+            k: 'BƯỚC 1 / 4 · NHẬN DIỆN VÙNG NHIỄU',
+            t: 'Giá chui vào giữa 2 đường Trailing — Mây chuyển xám',
+            d: 'Ngay khi nến giằng co kẹt giữa T-SL1 và T-SL2, Kumo Cloud chuyển sang màu Mây Bão xám. Toàn bộ tín hiệu BUY/SELL của cả AURORA & BABYBUMP lập tức bị khóa.',
+            fam: 38, bb: 31, r: '0.00R', rPct: 0,
+            marks: [{ i: 1, type: 'storm', lbl: '⛔ KHÓA LỆNH #1' }],
+            ledger: [{ tag: '⛈ STORM', act: 'Chặn pha phá vỡ giả #1 trong sideway', r: '0.00R', cls: 'neu' }]
+          },
+          {
+            bars: 5, status: 'storm', statusTxt: '⛈ VÙNG BÃO · CHẶN 2 BẪY',
+            k: 'BƯỚC 2 / 4 · TRÁNH OVERTRADE',
+            t: 'Hai đầu quét râu liên tục — Hệ thống đứng ngoài 100%',
+            d: 'Các chỉ báo thông thường sẽ bắn BUY trên đỉnh và SELL dưới đáy liên tiếp. ULTIMATE giữ nguyên trạng thái ⛈ NO TRADE, bảo vệ bạn khỏi chuỗi thua liên hoàn.',
+            fam: 35, bb: 29, r: '0.00R', rPct: 0,
+            marks: [{ i: 1, type: 'storm', lbl: '⛔ #1' }, { i: 3, type: 'storm', lbl: '⛔ #2' }],
+            ledger: [
+              { tag: '⛈ STORM', act: 'Chặn 2 lệnh nhiễu liên tiếp', r: '0.00R', cls: 'neu' },
+              { tag: 'DAILY DD', act: 'Hạn mức lỗ ngày giữ nguyên 100%', r: 'SAFE', cls: 'pos' }
+            ]
+          },
+          {
+            bars: 7, status: 'storm', statusTxt: '⛈ VÙNG BÃO · CHẶN 3 BẪY',
+            k: 'BƯỚC 3 / 4 · BẢO VỆ TÂM LÝ TRADER',
+            t: 'Không mất phí sàn, không mất tâm lý trong giờ nghỉ phiên',
+            d: 'Màn hình hiển thị rõ ràng nhãn ⛈ NO TRADE kèm vùng nền mờ. Bạn biết chính xác khi nào nên đóng máy chờ phiên London/NY thay vì cố ép lệnh.',
+            fam: 32, bb: 27, r: '0.00R', rPct: 0,
+            marks: [{ i: 1, type: 'storm', lbl: '⛔ #1' }, { i: 3, type: 'storm', lbl: '⛔ #2' }, { i: 5, type: 'storm', lbl: '⛔ #3' }],
+            ledger: [{ tag: '⛈ STORM', act: 'Đã chặn 3 bẫy quét 2 đầu (tiết kiệm ~3R)', r: '0.00R', cls: 'pos' }]
+          },
+          {
+            bars: 8, status: 'storm', statusTxt: '⛈ VÙNG BÃO · 0 LỆNH THUA',
+            k: 'BƯỚC 4 / 4 · BẢO TOÀN 100% VỐN',
+            t: 'Kết thúc phiên sideway với 0.00R lỗ — Sẵn sàng cho sóng lớn',
+            d: 'Trong trading quỹ, "không mất tiền lúc thị trường xấu" chính là bí quyết để pass thử thách. ULTIMATE làm điều đó một cách tự động và nhất quán.',
+            fam: 33, bb: 28, r: '0.00R', rPct: 0,
+            marks: [{ i: 1, type: 'storm', lbl: '⛔ #1' }, { i: 3, type: 'storm', lbl: '⛔ #2' }, { i: 5, type: 'storm', lbl: '⛔ #3' }, { i: 7, type: 'storm', lbl: '⛈ 0.0R LOST' }],
+            ledger: [
+              { tag: 'TỔNG KẾT', act: 'Chặn 4 bẫy sideway liên tiếp', r: '0.00R', cls: 'pos' },
+              { tag: 'TRẠNG THÁI', act: 'Chờ trời quang ☀ để nổ sóng mới', r: 'READY', cls: 'neu' }
+            ]
+          }
+        ]
+      }
+    };
+
+    let curSc = 'A';
+    let curStep = 0;
+    let playTimer = null;
+
+    const cineSym = $('#cineSym');
+    const cineStatus = $('#cineStatus');
+    const cineK = $('#cineK');
+    const cineTitle = $('#cineTitle');
+    const cineDesc = $('#cineDesc');
+    const cineFam = $('#cineFam');
+    const cineFamBar = $('#cineFamBar');
+    const cineBb = $('#cineBb');
+    const cineBbBar = $('#cineBbBar');
+    const cineR = $('#cineR');
+    const cineRBar = $('#cineRBar');
+    const cineLedger = $('#cineLedger');
+    const cineLedgerCnt = $('#cineLedgerCnt');
+    const cineBarFill = $('#cineBarFill');
+    const cineDots = $('#cineDots');
+    const cinePlayBtn = $('#cinePlay');
+
+    const stopPlay = () => {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      if (cinePlayBtn) cinePlayBtn.textContent = '▶ Tự động chạy';
+    };
+
+    const renderCinema = () => {
+      const sc = SCENARIOS[curSc];
+      const st = sc.steps[curStep];
+      const pal = NEON_PALETTES[activeNeon] || NEON_PALETTES.gold;
+      const totalSteps = sc.steps.length;
+      const visibleBars = sc.bars.slice(0, st.bars);
+
+      if (cineSym) cineSym.textContent = sc.sym;
+      if (cineStatus) {
+        cineStatus.className = 'cinema-status ' + st.status;
+        cineStatus.textContent = st.statusTxt;
+      }
+      if (cineK) cineK.textContent = st.k;
+      if (cineTitle) cineTitle.textContent = st.t;
+      if (cineDesc) cineDesc.textContent = st.d;
+      if (cineFam) cineFam.textContent = st.fam + ' / 100';
+      if (cineFamBar) cineFamBar.style.width = st.fam + '%';
+      if (cineBb) cineBb.textContent = st.bb + ' / 100';
+      if (cineBbBar) cineBbBar.style.width = st.bb + '%';
+      if (cineR) {
+        cineR.textContent = st.r;
+        cineR.style.color = st.r.startsWith('+') ? 'var(--kz-emerald)' : st.r.startsWith('-') ? 'var(--kz-rose)' : 'var(--kz-strong)';
+      }
+      if (cineRBar) cineRBar.style.width = st.rPct + '%';
+
+      if (cineLedger) {
+        cineLedger.innerHTML = st.ledger.map((row) =>
+          `<div class="ledger-row"><span class="lr-tag">${row.tag}</span><span class="lr-act">${row.act}</span><span class="lr-r ${row.cls}">${row.r}</span></div>`
+        ).join('');
+      }
+      if (cineLedgerCnt) cineLedgerCnt.textContent = st.ledger.length + ' sự kiện';
+      if (cineBarFill) cineBarFill.style.width = (((curStep + 1) / totalSteps) * 100).toFixed(1) + '%';
+
+      if (cineDots) {
+        cineDots.style.gridTemplateColumns = `repeat(${totalSteps}, 1fr)`;
+        cineDots.innerHTML = sc.steps.map((_, idx) =>
+          `<button type="button" class="cinema-dot ${idx === curStep ? 'on' : idx < curStep ? 'past' : ''}" data-cstep="${idx}">0${idx + 1}</button>`
+        ).join('');
+        $$('.cinema-dot', cineDots).forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stopPlay();
+            curStep = parseInt(btn.dataset.cstep, 10) || 0;
+            renderCinema();
+          });
+        });
+      }
+
+      // Build Remotion-grade SVG Chart (Clean Split Wicks — NEVER piercing body!)
+      const W = 720, H = 330, padL = 28, padR = 24, padT = 32, padB = 28;
+      const nSlots = sc.bars.length;
+      const stepX = (W - padL - padR) / Math.max(1, nSlots);
+      const yMap = (v) => H - padB - ((v - 25) / 68) * (H - padT - padB);
+      const xMap = (i) => padL + i * stepX + stepX * 0.5;
+
+      let grid = '';
+      for (let g = 0; g < 5; g++) {
+        const gy = padT + (g / 4) * (H - padT - padB);
+        grid += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="rgba(148,163,184,0.09)" stroke-dasharray="3 5"/>`;
+      }
+
+      // SMC Order Block zone if present
+      let obHtml = '';
+      if (sc.ob && st.bars >= sc.ob.x0 + 1) {
+        const ox = xMap(sc.ob.x0) - stepX * 0.45;
+        const ow = xMap(Math.min(sc.ob.x1, st.bars - 1)) - ox + stepX * 0.45;
+        const oy = yMap(sc.ob.yTop);
+        const oh = Math.max(12, yMap(sc.ob.yBot) - oy);
+        obHtml = `<rect x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${ow.toFixed(1)}" height="${oh.toFixed(1)}" rx="5" fill="rgba(167,139,250,0.16)" stroke="${pal.c}" stroke-opacity="0.55" stroke-dasharray="4 3"/>
+                  <text x="${(ox + 6).toFixed(1)}" y="${(oy + 12).toFixed(1)}" fill="${pal.c}" font-size="9.5" font-family="JetBrains Mono" font-weight="700">SMC OB + LIQUIDITY</text>`;
+      }
+
+      // Dual Kumo Cloud Polygon + T-SL1 + T-SL2 Guard
+      const topPts = visibleBars.map((b, i) => `${xMap(i).toFixed(1)},${yMap(b[5]).toFixed(1)}`);
+      const botPts = visibleBars.map((b, i) => `${xMap(i).toFixed(1)},${yMap(b[4]).toFixed(1)}`);
+      const polyPts = topPts.concat(botPts.slice().reverse()).join(' ');
+      const isAllStorm = visibleBars.every((b) => b[6]);
+      const cloudFill = isAllStorm ? 'rgba(148,163,184,0.22)' : pal.cloud;
+
+      // Vertical Entry Background Highlight beams
+      let hlHtml = '';
+      st.marks.forEach((m) => {
+        if (m.i < st.bars && (m.type === 'entry' || m.type === 'sunny')) {
+          const mx = xMap(m.i) - stepX * 0.42;
+          hlHtml += `<rect x="${mx.toFixed(1)}" y="${padT}" width="${(stepX * 0.84).toFixed(1)}" height="${H - padT - padB}" fill="${m.type === 'sunny' ? 'rgba(243,190,98,0.15)' : pal.hl}"/>`;
+        }
+      });
+
+      // Clean-Wick Candlesticks (upper wick yHigh -> bodyTop, lower wick bodyBot -> yLow)
+      let candlesHtml = '';
+      const cw = Math.min(20, Math.max(10, stepX * 0.46));
+      visibleBars.forEach((b, i) => {
+        const [o, h, l, c, , , isStorm] = b;
+        const cx = xMap(i);
+        const bull = c >= o;
+        const col = isStorm ? '#8A93A6' : (bull ? pal.b : '#FF4D6A');
+        const yH = yMap(h), yL = yMap(l), yO = yMap(o), yC = yMap(c);
+        const bodyTop = Math.min(yO, yC);
+        const bodyBot = Math.max(yO, yC);
+        const bodyH = Math.max(2.5, bodyBot - bodyTop);
+        const op = isStorm ? 0.58 : 0.94;
+        if (yH < bodyTop) {
+          candlesHtml += `<line x1="${cx.toFixed(1)}" y1="${yH.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${bodyTop.toFixed(1)}" stroke="${col}" stroke-width="1.6" stroke-opacity="${op}"/>`;
+        }
+        if (yL > bodyBot) {
+          candlesHtml += `<line x1="${cx.toFixed(1)}" y1="${bodyBot.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yL.toFixed(1)}" stroke="${col}" stroke-width="1.6" stroke-opacity="${op}"/>`;
+        }
+        candlesHtml += `<rect x="${(cx - cw / 2).toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${cw.toFixed(1)}" height="${bodyH.toFixed(1)}" rx="2" fill="${col}" fill-opacity="${op}"/>`;
+      });
+
+      // Signal Callout Badges
+      let marksHtml = '';
+      st.marks.forEach((m) => {
+        if (m.i >= st.bars) return;
+        const b = sc.bars[m.i];
+        const mx = xMap(m.i);
+        const isHigh = m.type === 'tp' || m.type === 'exit' || m.type === 'storm';
+        const my = isHigh ? yMap(b[1]) - 18 : yMap(b[2]) + 22;
+        const bg = m.type === 'exit' ? '#FF4D6A' : m.type === 'storm' ? '#475569' : m.type === 'sunny' ? '#F3BE62' : m.type === 'smc' ? pal.c : pal.b;
+        const fg = (m.type === 'exit' || m.type === 'storm') ? '#FFFFFF' : '#08101F';
+        const tw = Math.max(54, m.lbl.length * 6.4 + 14);
+        const bx = Math.min(W - padR - tw, Math.max(padL, mx - tw / 2));
+        marksHtml += `<g>
+          <rect x="${bx.toFixed(1)}" y="${(my - 11).toFixed(1)}" width="${tw.toFixed(1)}" height="20" rx="6" fill="${bg}"/>
+          <text x="${(bx + tw / 2).toFixed(1)}" y="${(my + 2.5).toFixed(1)}" text-anchor="middle" fill="${fg}" font-size="9.5" font-family="JetBrains Mono" font-weight="800">${m.lbl}</text>
+        </g>`;
+      });
+
+      cineSvg.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cinema Motion Replay">
+        ${grid}
+        ${hlHtml}
+        ${obHtml}
+        <polygon points="${polyPts}" fill="${cloudFill}"/>
+        <polyline points="${botPts.join(' ')}" fill="none" stroke="${isAllStorm ? '#94A3B8' : pal.b}" stroke-width="2.2" stroke-linecap="round"/>
+        <polyline points="${topPts.join(' ')}" fill="none" stroke="${isAllStorm ? '#94A3B8' : pal.a}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+        ${candlesHtml}
+        ${marksHtml}
+      </svg>`;
+    };
+
+    $$('.cinema-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        stopPlay();
+        $$('.cinema-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        curSc = tab.dataset.csc || 'A';
+        curStep = 0;
+        renderCinema();
+      });
+    });
+
+    $('#cinePrev')?.addEventListener('click', () => {
+      stopPlay();
+      curStep = Math.max(0, curStep - 1);
+      renderCinema();
+    });
+    $('#cineNext')?.addEventListener('click', () => {
+      stopPlay();
+      const maxI = SCENARIOS[curSc].steps.length - 1;
+      curStep = curStep < maxI ? curStep + 1 : 0;
+      renderCinema();
+    });
+    $('#cineAll')?.addEventListener('click', () => {
+      stopPlay();
+      curStep = SCENARIOS[curSc].steps.length - 1;
+      renderCinema();
+    });
+    cinePlayBtn?.addEventListener('click', () => {
+      if (playTimer) { stopPlay(); return; }
+      const maxI = SCENARIOS[curSc].steps.length - 1;
+      if (curStep >= maxI) curStep = 0;
+      cinePlayBtn.textContent = '⏸ Tạm dừng';
+      renderCinema();
+      playTimer = setInterval(() => {
+        if (curStep < maxI) { curStep++; renderCinema(); }
+        else { stopPlay(); }
+      }, 1850);
+    });
+    $('#cineBar')?.addEventListener('click', (e) => {
+      stopPlay();
+      const r = e.currentTarget.getBoundingClientRect();
+      const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      const len = SCENARIOS[curSc].steps.length;
+      curStep = Math.min(len - 1, Math.floor(frac * len));
+      renderCinema();
+    });
+
+    // Kenvin Neon Live Palette Switcher
+    $$('[data-neon-pick]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeNeon = chip.dataset.neonPick || 'gold';
+        if (activeNeon === 'gold') delete root.dataset.neon;
+        else root.dataset.neon = activeNeon;
+        $$('[data-neon-pick]').forEach((c) => c.classList.toggle('active', c === chip));
+        renderCinema();
+      });
+    });
+
+    renderCinema();
   }
 })();
