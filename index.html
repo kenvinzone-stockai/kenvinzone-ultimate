@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<script>(function(){var m=document.cookie.match(/(?:^|; )kz-theme=(light|dark)/),t=m?m[1]:null;try{t=t||localStorage.getItem("kz-theme")}catch(e){}if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;})();</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>KZ AURORA PRO × BABYBUMP ULTIMATE V1.0 — Hệ Thống Trend &amp; Scalper Flagship | KenvinZone</title>
+<meta name="description" content="KZ AURORA PRO × BABYBUMP ULTIMATE V1.0: Hợp nhất trọn bộ AURORA PRO V15.4 (SMC, 1st/2nd Break, SUNNY, Pullback, Family Score V11) và BABYBUMP SCALPER V1.6 (DUAL-1234, Kumo Cloud, Vùng Bão ⛈, 2 đường Stop) trong 1 chỉ báo TradingView duy nhất." />
+<link rel="canonical" href="https://ultimate.kenvinzone.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="KZ AURORA PRO × BABYBUMP ULTIMATE V1.0 — Flagship All-in-One TradingView Indicator" />
+<meta property="og:description" content="1 Script duy nhất = Trọn bộ AURORA PRO (SMC + Break + SUNNY + Family Score) × BABYBUMP (Kumo Cloud + Vùng Bão + Nhồi 4 lệnh DUAL-1234)." />
+<meta property="og:url" content="https://ultimate.kenvinzone.com/" />
+<meta name="theme-color" content="#040914" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23040914'/%3E%3Cpath d='M4 20L10 14L15 18L24 7' stroke='%23F3BE62' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='7' r='2.4' fill='%2300E676'/%3E%3C/svg%3E" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KZ AURORA PRO x BABYBUMP ULTIMATE V1.0","url":"https://ultimate.kenvinzone.com/","applicationCategory":"FinanceApplication","operatingSystem":"TradingView (Web, Desktop, Mobile)","publisher":{"@type":"Organization","name":"KenvinZone","url":"https://kenvinzone.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;600;700;800&amp;display=swap" />
+<link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+<div id="ultProgress" aria-hidden="true"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="kz-hd" id="kzHeader">
+  <div class="kz-hd-in">
+    <div class="kz-brand">
+      <a class="kz-logo" href="https://kenvinzone.com/" aria-label="KenvinZone Ecosystem">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#0D192E" stroke="#F3BE62" stroke-opacity="0.45" />
+          <path d="M4 20L10 14L15 18L24 7" fill="none" stroke="#F3BE62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="7" r="2.4" fill="#00E676" />
+        </svg>
+        <span>KenvinZone</span>
+      </a>
+      <a class="kz-prod" href="#top">👑 ULTIMATE V1.0</a>
+    </div>
+
+    <nav class="kz-nav" id="kzNav" aria-label="Menu chính">
+      <a href="#hop-nhat" data-i18n="nav.fusion">Hợp nhất 2 lõi</a>
+      <a href="#presets" data-i18n="nav.presets">4 Chế độ</a>
+      <a href="#cau-hinh" data-i18n="nav.config">Cấu hình nhanh</a>
+      <a href="#so-sanh" data-i18n="nav.compare">So sánh gói</a>
+      <a href="#bang-gia" data-i18n="nav.pricing">Bảng giá</a>
+      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="huong-dan.html" data-i18n="nav.guide">Hướng dẫn</a>
+      <a class="eco" href="https://prop.kenvinzone.com/">Prop Hub ↗</a>
+    </nav>
+
+    <div class="kz-hd-r">
+      <button type="button" class="kz-icon-btn mono" id="kzLang" title="Switch Language (VI / EN)" aria-label="Switch language">EN</button>
+      <button type="button" class="kz-icon-btn" id="kzTheme" title="Đổi giao diện Sáng / Tối" aria-label="Toggle theme" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" class="btn btn-gold btn-sm" data-plan="trial" data-i18n="nav.cta">Dùng thử 3 ngày</button>
+      <button type="button" class="kz-icon-btn kz-menu" id="kzMenu" aria-controls="kzNav" aria-expanded="false" aria-label="Mở menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ==================== HERO ==================== -->
+  <section class="hero">
+    <canvas id="ultCanvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="badge-flagship">
+            <span class="pulse-dot"></span>
+            <span class="mono" data-i18n="hero.badge">FLAGSHIP COMMERCIAL V1.0 · 1 SCRIPT = 2 HỆ THỐNG</span>
+          </div>
+          <h1 data-i18n-html="hero.title">
+            Hợp Nhất Đỉnh Cao <span class="grad-gold">AURORA PRO</span> × <span class="grad-em">BABYBUMP CLOUD</span>
+          </h1>
+          <p class="hero-sub" data-i18n-html="hero.sub">
+            <strong>Một chỉ báo TradingView Invite-only duy nhất</strong> kết hợp trọn bộ Cấu trúc Xu hướng &amp; SMC (<strong>Order Block, FVG, 1st/2nd Break, SUNNY, Pullback, Family Score V11</strong>) với động cơ Scalper <strong>DUAL-1234</strong> (<strong>Mây Kumo, Vùng Bão ⛈, Nhồi 4 Setup &amp; Guard line T-SL2</strong>).
+          </p>
+          <ul class="hero-chips">
+            <li data-i18n="hero.c1">👑 4 Chế độ Chiến lược</li>
+            <li data-i18n="hero.c2">⛈ Mây Kumo khóa sideway</li>
+            <li data-i18n="hero.c3">⚡ Break + SUNNY + SMC</li>
+            <li data-i18n="hero.c4">①②③④ DUAL-1234 Scalper</li>
+          </ul>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-gold btn-lg" data-plan="trial" data-i18n="hero.cta1">Dùng thử 3 ngày miễn phí →</button>
+            <a class="btn btn-ghost btn-lg" href="#cau-hinh" data-i18n="hero.cta2">Gợi ý cấu hình Preset ↓</a>
+          </div>
+          <div class="hero-trust mono">
+            <span data-i18n="hero.t1">✓ Xác nhận khi đóng nến (No-Repaint)</span>
+            <span data-i18n="hero.t2">✓ Dùng được TradingView Basic (1 slot)</span>
+            <span data-i18n="hero.t3">✓ Chuẩn Webhook JSON V16</span>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="fusion-term">
+            <div class="ft-bar">
+              <div class="ft-title"><span class="pulse-dot"></span><span class="mono">KZ AURORA × BABYBUMP V1.0</span></div>
+              <div class="ft-tabs" role="tablist" aria-label="Chuyển chế độ chiến lược">
+                <button type="button" class="active" data-fmode="ultimate">👑 Ultimate</button>
+                <button type="button" data-fmode="aurora">💎 Aurora Pro</button>
+                <button type="button" data-fmode="babybump">⚡ BabyBump</button>
+              </div>
+            </div>
+            <div class="ft-canvas-wrap" id="fusionSvg"></div>
+            <div class="ft-foot">
+              <span class="ft-pill mono" id="fusionStatus">👑 ULTIMATE · ALL SETUPS ACTIVE</span>
+              <span id="fusionNote">SMC Sweep + 1st Break + BabyBump ①②③④ + Kumo Storm Filter ⛈</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIVE TICKER ==================== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="tk">👑 <b>ULTIMATE V1.0</b> · 1 Script thay 2 chỉ báo</span>
+      <span class="tk">💎 <b class="vi">AURORA PRO V15.4</b> · OB · FVG · Sweep · 1st/2nd Break · SUNNY</span>
+      <span class="tk">⚡ <b class="em">BABYBUMP V1.6</b> · Mây Kumo · Vùng Bão ⛈ · DUAL-1234 (4 lệnh)</span>
+      <span class="tk">🎨 <b>ENTRY HIGHLIGHT</b> · Tô nền mờ nến tín hiệu BUY/SELL + NO TRADE</span>
+      <span class="tk">📊 <b class="em">FAMILY SCORE V11</b> · 6 nhóm chấm điểm + 9 khung MTF</span>
+      <span class="tk">📡 <b>CFD AUTO-FUTURES VOLUME</b> · XAU→GC1! · US100→NQ1! · US500→ES1!</span>
+      <span class="tk">👑 <b>ULTIMATE V1.0</b> · 1 Script thay 2 chỉ báo</span>
+      <span class="tk">💎 <b class="vi">AURORA PRO V15.4</b> · OB · FVG · Sweep · 1st/2nd Break · SUNNY</span>
+      <span class="tk">⚡ <b class="em">BABYBUMP V1.6</b> · Mây Kumo · Vùng Bão ⛈ · DUAL-1234 (4 lệnh)</span>
+      <span class="tk">🎨 <b>ENTRY HIGHLIGHT</b> · Tô nền mờ nến tín hiệu BUY/SELL + NO TRADE</span>
+      <span class="tk">📊 <b class="em">FAMILY SCORE V11</b> · 6 nhóm chấm điểm + 9 khung MTF</span>
+      <span class="tk">📡 <b>CFD AUTO-FUTURES VOLUME</b> · XAU→GC1! · US100→NQ1! · US500→ES1!</span>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 1: DUAL-ENGINE FUSION ==================== -->
+  <section class="sec" id="hop-nhat">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="s1.eyebrow">01 · Hai huyền thoại, một bộ não thống nhất</span>
+        <h2 data-i18n="s1.title">Sức Mạnh Khi AURORA PRO &amp; BABYBUMP Đồng Bộ Trên Cùng 1 Biểu Đồ</h2>
+        <p data-i18n="s1.sub">Không còn xung đột tín hiệu hay tốn 2 slot chỉ báo TradingView. ULTIMATE hợp nhất cấu trúc định lượng tổ chức với màng lọc vùng bão &amp; quản trị đa lệnh Scalper.</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card pillar-aurora">
+          <span class="tag tag-vi">LÕI 1 · AURORA PRO V15.4</span>
+          <h3>Cấu Trúc Xu Hướng &amp; SMC Tổ Chức</h3>
+          <p>Xác định xu hướng lớn, vùng thanh khoản và chất lượng dòng tiền trước khi bóp cò.</p>
+          <ul class="ticks">
+            <li><strong>SMC Engine thuận xu hướng:</strong> Order Block (OB), Fair Value Gap (FVG), Liquidity Sweeps, CHoCH / BOS.</li>
+            <li><strong>Bộ Setup kinh điển:</strong> 1st Break (đầu trend), 2nd Break (tiếp diễn), SUNNY &amp; Pullback Limit đón hồi nến dài.</li>
+            <li><strong>Family Score V11 (6 nhóm độc lập):</strong> Trend · Momentum · Structure · Volatility · Flow · Execution + Tier 3 Institutional Quality.</li>
+            <li><strong>MTF Weighted Vote &amp; Session V12:</strong> Đồng thuận 9 khung thời gian + chấm điểm/lọc phiên Asia, London, NY Overlap.</li>
+          </ul>
+        </article>
+
+        <article class="card pillar-baby">
+          <span class="tag tag-em">LÕI 2 · BABYBUMP PRO V1.6</span>
+          <h3>Mây Kumo Khóa Bão &amp; Scalper DUAL-1234</h3>
+          <p>Đứng ngoài tuyệt đối khi sideway, tăng tốc nhồi lệnh kỷ luật khi trời quang và thoát lỗ sớm.</p>
+          <ul class="ticks">
+            <li><strong>2 đường Trailing bảo vệ:</strong> T-SL1 gốc (gồng trend) + T-SL2 Guard line (cắt lỗ sớm khi giá đảo chiều).</li>
+            <li><strong>Kumo Cloud &amp; Vùng Bão ⛈:</strong> Đổi mây xám, làm mờ nến và tự động khóa toàn bộ tín hiệu khi giá kẹt sideway.</li>
+            <li><strong>DUAL-1234 Multi-Position:</strong> Nhồi tối đa 4 Setup độc lập cùng chiều — chốt 60% @ +1R → dời SL hòa vốn → runner.</li>
+            <li><strong>BabyBump Score 0–100:</strong> Đánh giá sức khỏe từng nhịp Scalping theo thời gian thực.</li>
+          </ul>
+        </article>
+
+        <article class="card pillar-ult">
+          <span class="tag tag-gold">ĐỘC QUYỀN · ULTIMATE V1.0</span>
+          <h3>Nâng Cấp Độc Quyền Bản Thương Mại</h3>
+          <p>Những tính năng hoàn thiện trải nghiệm giao dịch thực chiến và tự động hóa toàn diện.</p>
+          <ul class="ticks">
+            <li><strong>Entry Background Highlight:</strong> Tô nền mờ trong suốt (tùy chỉnh 50–98%) ngay tại cây nến Entry (BUY xanh / SELL đỏ) + nhãn <code>⛈ NO TRADE</code>.</li>
+            <li><strong>Kenvin Neon Visual Engine:</strong> 5 Theme (Neon Aqua, Gold Luxury, Cyber Violet, Emerald Ruby, Custom), 3D Ribbon, Heat Mode &amp; Clean View.</li>
+            <li><strong>CFD Auto-Futures Volume:</strong> Tự động kéo volume chuẩn từ CME/COMEX/NYMEX (GC1!, NQ1!, ES1!, YM1!, CL1!) cho chart CFD.</li>
+            <li><strong>V16 JSON Alert Protocol:</strong> Đủ 14+ điều kiện cảnh báo &amp; JSON <code>KZ_AURORA_BB</code> sẵn sàng nối webhook EA/Bot.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: 4 MASTER STRATEGY PRESETS ==================== -->
+  <section class="sec alt" id="presets">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="s2.eyebrow">02 · 4 Chế Độ Master Strategy</span>
+        <h2 data-i18n="s2.title">Đổi Phong Cách Giao Dịch Chỉ Với 1 Cú Click Dropdown</h2>
+        <p data-i18n="s2.sub">Tùy thị trường và khung thời gian bạn đánh trong ngày, chỉ cần chọn đúng Master Strategy Preset ở ngay dòng đầu tiên của phần Cài đặt.</p>
+      </div>
+
+      <div class="grid g4">
+        <div class="card">
+          <span class="tag tag-gold">MẶC ĐỊNH · KHUYÊN DÙNG</span>
+          <h3>👑 ULTIMATE COMMERCIAL</h3>
+          <p>Kích hoạt đồng thời toàn bộ tinh hoa: BabyBump 1–4, 1st/2nd Break, SUNNY, SMC và Kumo Cloud T-SL2. Lý tưởng cho trader đa khung và thi quỹ Prop Firm.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-em">M1 – M15 · SCALPING</span>
+          <h3>⚡ BABYBUMP SCALPER</h3>
+          <p>Tập trung hoàn toàn vào 4 nhịp Setup nhồi lệnh, Mây Kumo khóa vùng bão ⛈ và cắt lỗ sớm bằng Guard line T-SL2 cho Futures (NQ, ES, GC) &amp; Vàng.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-vi">M15 – D1 · SWING / INTRADAY</span>
+          <h3>💎 AURORA TREND MASTER</h3>
+          <p>Chuyên cấu trúc xu hướng lớn với 1st/2nd Break, SUNNY, Order Block, FVG, Pullback Limit và gồng trọn sóng theo đường Super Trailing T-SL1.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-cy">TOÀN QUYỀN KIỂM SOÁT</span>
+          <h3>🎛️ CUSTOM ENGINE</h3>
+          <p>Tự do phối trộn từng mô-đun: chọn Stochastic mode, Family/Classic Score, 4 Market Presets, Session filter và bảng Dashboard Mini/Compact/Full.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: INTERACTIVE PRESET CONFIGURATOR ==================== -->
+  <section class="sec" id="cau-hinh">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="s3.eyebrow">03 · Trợ Lý Chọn Cấu Hình</span>
+        <h2 data-i18n="s3.title">Gợi Ý Cấu Hình ULTIMATE Chuẩn Nhất Trong 5 Giây</h2>
+        <p data-i18n="s3.sub">Chọn thị trường và phong cách bạn đang giao dịch — hệ thống tự đề xuất đúng các ô Preset cần bật trong phần Settings của chỉ báo.</p>
+      </div>
+
+      <div class="cfg-wrap">
+        <div class="card">
+          <div>
+            <strong style="font-size:14px;color:var(--kz-strong)" data-i18n="cfg.mktLbl">1. Chọn thị trường chính của bạn</strong>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active" data-cfg-mkt="cfd">CFD / Futures (Vàng, NQ, ES)</button>
+              <button type="button" class="pill-btn" data-cfg-mkt="forex">Forex (EURUSD, GBPJPY...)</button>
+              <button type="button" class="pill-btn" data-cfg-mkt="crypto">Crypto (BTC, ETH, SOL)</button>
+              <button type="button" class="pill-btn" data-cfg-mkt="stock">Chứng khoán VN (Long only)</button>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <strong style="font-size:14px;color:var(--kz-strong)" data-i18n="cfg.styLbl">2. Chọn phong cách &amp; mục tiêu</strong>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active" data-cfg-sty="prop">Thi Quỹ Prop Firm</button>
+              <button type="button" class="pill-btn" data-cfg-sty="scalp">Scalping (M1–M15)</button>
+              <button type="button" class="pill-btn" data-cfg-sty="intraday">Intraday (M15–H1)</button>
+              <button type="button" class="pill-btn" data-cfg-sty="swing">Swing (H4–D1)</button>
+            </div>
+          </div>
+          <p style="margin-top:auto;font-size:12.5px;color:var(--kz-muted)">💡 Mọi cấu hình đều có thể bật/tắt <strong>Clean View</strong> (gọn mắt) hoặc <strong>Research View</strong> (chi tiết mọi lớp) ngay trong Kenvin Neon Visual Engine.</p>
+        </div>
+
+        <div class="card" style="border-color:rgba(243,190,98,0.42)">
+          <span class="tag tag-gold" data-i18n="cfg.outTitle">CẤU HÌNH ULTIMATE ĐỀ XUẤT</span>
+          <div id="cfgOut" style="margin-top:6px"></div>
+          <a href="huong-dan.html" class="btn btn-ghost btn-sm" style="margin-top:auto;align-self:flex-start">Xem hướng dẫn cài đặt chi tiết →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: ECOSYSTEM COMPARISON ==================== -->
+  <section class="sec alt" id="so-sanh">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="s4.eyebrow">04 · So sánh toàn hệ sinh thái</span>
+        <h2 data-i18n="s4.title">AURORA Standard vs AURORA Pro vs BabyBump vs 👑 ULTIMATE</h2>
+        <p data-i18n="s4.sub">Thay vì mua lẻ và gánh 2 script riêng biệt trên TradingView, ULTIMATE gom trọn toàn bộ sức mạnh vào 1 chỉ báo duy nhất.</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Tính năng / Động cơ</th>
+              <th>AURORA Standard</th>
+              <th>AURORA Pro V15.4</th>
+              <th>BabyBump V1.6</th>
+              <th class="col-ult">👑 ULTIMATE V1.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1st / 2nd Break &amp; SUNNY + Pullback</strong></td>
+              <td>Có</td>
+              <td>Đầy đủ + Pullback</td>
+              <td>—</td>
+              <td class="col-ult">✓ Đầy đủ + Pullback Limit</td>
+            </tr>
+            <tr>
+              <td><strong>SMC Engine (OB, FVG, Sweep, CHoCH/BOS)</strong></td>
+              <td>—</td>
+              <td>✓ Đầy đủ</td>
+              <td>—</td>
+              <td class="col-ult">✓ Đầy đủ (thuận xu hướng)</td>
+            </tr>
+            <tr>
+              <td><strong>Mây Kumo (T-SL1 ↔ T-SL2) &amp; Vùng Bão ⛈</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>✓ Đầy đủ</td>
+              <td class="col-ult">✓ Đầy đủ + nhãn NO TRADE</td>
+            </tr>
+            <tr>
+              <td><strong>Scalper DUAL-1234 (Nhồi tối đa 4 lệnh)</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>✓ Đầy đủ</td>
+              <td class="col-ult">✓ Đầy đủ + Guard Exit T-SL2</td>
+            </tr>
+            <tr>
+              <td><strong>Entry Background Highlight (Tô nền nến vào)</strong></td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td class="col-ult">✓ Độc quyền (tùy chỉnh 50–98%)</td>
+            </tr>
+            <tr>
+              <td><strong>Family Score V11 (6 nhóm) &amp; Tier 3 Quality</strong></td>
+              <td>Smart Score</td>
+              <td>✓ Đầy đủ</td>
+              <td>BabyBump Score</td>
+              <td class="col-ult">✓ Cả Family V11 + BabyBump Score</td>
+            </tr>
+            <tr>
+              <td><strong>CFD Auto-Futures Volume &amp; Session V12</strong></td>
+              <td>Cơ bản</td>
+              <td>✓ Đầy đủ</td>
+              <td>✓ Có</td>
+              <td class="col-ult">✓ Đầy đủ (GC1!, NQ1!, ES1!, CL1!)</td>
+            </tr>
+            <tr>
+              <td><strong>Số lượng slot chỉ báo TradingView</strong></td>
+              <td>1 slot</td>
+              <td>1 slot</td>
+              <td>1 slot</td>
+              <td class="col-ult">Chỉ 1 slot duy nhất (dùng được Basic)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: PRICING ==================== -->
+  <section class="sec" id="bang-gia">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="s5.eyebrow">05 · Bản quyền Flagship Invite-Only</span>
+        <h2 data-i18n="s5.title">Trải Nghiệm 3 Ngày Miễn Phí — Gia Hạn Thủ Công, Không Tự Trừ Tiền</h2>
+        <p data-i18n="s5.sub">Kiểm chứng trực tiếp sức mạnh hợp nhất AURORA PRO × BABYBUMP trên chính chart TradingView của bạn trước khi quyết định đăng ký.</p>
+      </div>
+
+      <div class="card" style="max-width:920px;margin:0 auto 28px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;border-color:rgba(0,230,118,0.4);background:rgba(0,230,118,0.08)">
+        <div>
+          <span class="tag tag-em" style="margin-bottom:6px">TRIAL MEMBER · $0</span>
+          <h3>Dùng thử đầy đủ tính năng ULTIMATE V1.0 trong 3 ngày</h3>
+          <p>Không cần thẻ tín dụng · Cấp quyền Invite-only trực tiếp theo TradingView username trong 15–30 phút.</p>
+        </div>
+        <button type="button" class="btn btn-emerald" data-plan="trial">Đăng ký dùng thử ngay →</button>
+      </div>
+
+      <div class="grid g3">
+        <article class="card plan">
+          <span class="tag tag-cy">30 NGÀY · LINH HOẠT</span>
+          <h3>Ultimate 1 Tháng</h3>
+          <div class="plan-price">$119 <small>/ tháng</small></div>
+          <div class="plan-vnd">~ 3.090.000 VNĐ · Gia hạn thủ công</div>
+          <ul class="ticks" style="margin-bottom:16px">
+            <li>Toàn bộ 4 Master Strategy Presets</li>
+            <li>Đủ SMC + Break + SUNNY + BabyBump 1234</li>
+            <li>Kenvin Neon Visual Engine &amp; JSON V16</li>
+            <li>Cập nhật phiên bản miễn phí trong thời hạn</li>
+          </ul>
+          <button type="button" class="btn btn-ghost" data-plan="m1">Chọn gói 1 Tháng</button>
+        </article>
+
+        <article class="card plan hot">
+          <div class="plan-rib">★ KHUYÊN DÙNG · TIẾT KIỆM 22%</div>
+          <span class="tag tag-gold">180 NGÀY · PROP READY</span>
+          <h3>Ultimate 6 Tháng</h3>
+          <div class="plan-price">$559 <small>/ 6 tháng</small></div>
+          <div class="plan-vnd">~ 14.500.000 VNĐ (~$93/tháng)</div>
+          <ul class="ticks" style="margin-bottom:16px">
+            <li>Toàn bộ tính năng ULTIMATE Commercial V1.0</li>
+            <li>Hỗ trợ tối ưu cấu hình Prop Firm &amp; Webhook</li>
+            <li>Ưu tiên nhận bản cập nhật &amp; Preset mới</li>
+            <li>Tiết kiệm hơn mua lẻ 2 chỉ báo gần 40%</li>
+          </ul>
+          <button type="button" class="btn btn-gold" data-plan="m6">Chọn gói 6 Tháng →</button>
+        </article>
+
+        <article class="card plan">
+          <span class="tag tag-vi">365 NGÀY · CHUYÊN NGHIỆP</span>
+          <h3>Ultimate 1 Năm</h3>
+          <div class="plan-price">$949 <small>/ năm</small></div>
+          <div class="plan-vnd">~ 24.650.000 VNĐ (~$79/tháng)</div>
+          <ul class="ticks" style="margin-bottom:16px">
+            <li>Toàn bộ tính năng ULTIMATE Commercial V1.0</li>
+            <li>Tiết kiệm 34% so với gia hạn từng tháng</li>
+            <li>Hỗ trợ 1-1 cài đặt đa thị trường (Futures/FX/Crypto)</li>
+            <li>Tặng trọn bộ tài liệu &amp; Checklist thi quỹ</li>
+          </ul>
+          <button type="button" class="btn btn-ghost" data-plan="y1">Chọn gói 1 Năm</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: FAQ ==================== -->
+  <section class="sec alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="s6.eyebrow">06 · Câu hỏi thường gặp</span>
+        <h2 data-i18n="s6.title">Giải Đáp Nhanh Về Phiên Bản ULTIMATE V1.0</h2>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>1. ULTIMATE có bị rối biểu đồ khi gộp cả AURORA PRO và BABYBUMP không?</summary>
+          <div class="faq-body">Không! Trong nhóm <strong>Kenvin Neon Visual Engine</strong> có sẵn chế độ <strong>Clean · gọn mắt (khuyên dùng)</strong> tự ẩn các chi tiết phụ, chỉ giữ lại Kumo Cloud, đường Trailing mềm và các điểm vào lệnh sắc nét. Bạn cũng có thể chọn chế độ <code>BABYBUMP SCALPER</code> hoặc <code>AURORA TREND MASTER</code> chỉ bằng 1 cú click.</div>
+        </details>
+        <details>
+          <summary>2. Tài khoản TradingView Basic (miễn phí) có chạy được ULTIMATE không?</summary>
+          <div class="faq-body">Chạy mượt! Toàn bộ 2 hệ thống lớn đã được tối ưu hóa gộp vào đúng <strong>1 script Pine v6 duy nhất</strong>, giúp bạn tiết kiệm slot chỉ báo ngay cả trên tài khoản TradingView miễn phí.</div>
+        </details>
+        <details>
+          <summary>3. Tín hiệu có bị Repaint (vẽ lại) không?</summary>
+          <div class="faq-body">Toàn bộ tín hiệu Entry, Exit, MTF HTF (`[1] + lookahead_on`) và JSON Alert đều xác nhận tại thời điểm <strong>nến đóng cửa (barstate.isconfirmed)</strong> — không bao giờ repaint hay rò rỉ dữ liệu tương lai.</div>
+        </details>
+        <details>
+          <summary>4. Tính năng CFD Auto-Futures Volume hoạt động thế nào?</summary>
+          <div class="faq-body">Khi bạn bật <code>CFD MODE</code> trên các mã như XAUUSD, US100/NAS100, US30, US500, WTI..., chỉ báo tự động ánh xạ và lấy dữ liệu khối lượng giao dịch chuẩn từ hợp đồng tương lai tương ứng trên sàn CME/COMEX/NYMEX (<code>GC1!</code>, <code>NQ1!</code>, <code>YM1!</code>, <code>ES1!</code>, <code>CL1!</code>) thay vì tick volume rời rạc của sàn CFD.</div>
+        </details>
+        <details>
+          <summary>5. Đã mua lẻ AURORA PRO hoặc BABYBUMP trước đó có được nâng cấp lên ULTIMATE không?</summary>
+          <div class="faq-body">Có! Thành viên đang còn hạn AURORA PRO hoặc BABYBUMP chỉ cần nhắn Telegram <strong>@kenvinhoang</strong> kèm TradingView username để được tính bù phần chênh lệch nâng cấp sang ULTIMATE.</div>
+        </details>
+        <details>
+          <summary>6. ULTIMATE có hỗ trợ bắn Webhook JSON để nối Bot / EA tự động không?</summary>
+          <div class="faq-body">Có sẵn <strong>V16 Alert Protocol</strong> (prefix <code>KZ_AURORA_BB</code>) cùng 14+ điều kiện <code>alertcondition</code> (1st/2nd Break, SUNNY, SMC, Pullback, Grade A, Exit) và JSON payload chuẩn hóa để kết nối dễ dàng vào bot/EA/copy-trade. Xem mẫu JSON tại <a href="huong-dan.html#alert-json" style="text-decoration:underline">trang Hướng dẫn</a>.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="wrap">
+    <div class="ft-row">
+      <a class="kz-logo" href="#top">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#0D192E" stroke="#F3BE62" stroke-opacity="0.45" />
+          <path d="M4 20L10 14L15 18L24 7" fill="none" stroke="#F3BE62" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="24" cy="7" r="2.4" fill="#00E676" />
+        </svg>
+        <span>KZ AURORA × BABYBUMP ULTIMATE</span>
+      </a>
+      <nav class="ft-links" aria-label="Liên kết hệ sinh thái">
+        <a href="https://kenvinzone.com/">KenvinZone</a>
+        <a href="https://aurora.kenvinzone.com/">AURORA Standard</a>
+        <a href="https://aurora.kenvinzone.com/pro/">AURORA Pro</a>
+        <a href="https://babybump.kenvinzone.com/">BabyBump</a>
+        <a href="https://prop.kenvinzone.com/">Prop Hub</a>
+        <a href="huong-dan.html">Hướng dẫn</a>
+        <a href="https://t.me/kenvinhoang" target="_blank" rel="noopener">Telegram @kenvinhoang</a>
+      </nav>
+    </div>
+    <div class="ft-legal">
+      <p>© 2026 KenvinZone Systems · Tác giả: Trader KenvinHoang. <span data-i18n-html="ft.desc">Chỉ báo hỗ trợ phân tích kỹ thuật trên TradingView — không phải lời khuyên đầu tư. Giao dịch tài chính có rủi ro mất vốn.</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== REGISTER MODAL ==================== -->
+<div class="modal" id="regModal" hidden role="dialog" aria-modal="true" aria-labelledby="regTitle">
+  <div class="modal-box">
+    <button class="modal-x" id="fClose" type="button" aria-label="Đóng">✕</button>
+    <span class="tag tag-gold">CẤP QUYỀN TRADINGVIEW INVITE-ONLY</span>
+    <h3 id="regTitle">Đăng Ký KZ AURORA PRO × BABYBUMP ULTIMATE</h3>
+    <form id="fForm" novalidate style="display:flex;flex-direction:column;gap:12px">
+      <div class="field"><label for="fTv">TradingView username *</label><input id="fTv" type="text" autocomplete="username" required /></div>
+      <div class="field"><label for="fContact">Số điện thoại / Zalo / Telegram *</label><input id="fContact" type="text" autocomplete="tel" required /></div>
+      <div class="field"><label for="fEmail">Email *</label><input id="fEmail" type="email" autocomplete="email" required /></div>
+      <div class="hp" aria-hidden="true"><label for="fWeb">Website</label><input id="fWeb" type="text" tabindex="-1" autocomplete="off" /></div>
+      <div class="field">
+        <label for="fPlan">Gói đăng ký</label>
+        <select id="fPlan">
+          <option value="trial">1. Trial Member — 3 ngày miễn phí ($0)</option>
+          <option value="m1">2. Ultimate 1 Tháng — $119 (~ 3.090.000 VNĐ)</option>
+          <option value="m6">3. Ultimate 6 Tháng (Đề xuất) — $559 (~ 14.500.000 VNĐ)</option>
+          <option value="y1">4. Ultimate 1 Năm — $949 (~ 24.650.000 VNĐ)</option>
+        </select>
+      </div>
+      <div class="verdict-err" id="fErr" hidden></div>
+      <button class="btn btn-gold" id="fSubmit" type="submit">Tạo yêu cầu &amp; gửi xác nhận</button>
+    </form>
+    <div id="fDone" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div id="fSent" class="verdict-ok">✓ Đã gửi yêu cầu thành công! KenvinZone sẽ cấp quyền Invite-only trên TradingView trong 15–30 phút.</div>
+      <div id="fManual" class="verdict-ok" style="color:var(--kz-gold);border-color:rgba(243,190,98,.4);background:rgba(243,190,98,.1)">Đã tạo nội dung đăng ký. Hãy gửi nhanh qua Telegram để kích hoạt ngay.</div>
+      <div class="payload" id="fPayload"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-gold btn-sm" id="fTg" href="https://t.me/kenvinhoang" target="_blank" rel="noopener">Gửi qua Telegram</a>
+        <button class="btn btn-ghost btn-sm" id="fCopy" type="button">Sao chép nội dung</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="fAgain" type="button">← Tạo yêu cầu khác</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
