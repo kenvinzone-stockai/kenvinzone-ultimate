@@ -8,7 +8,9 @@
   --g-storm: var(--kz-storm);
   --g-ink: var(--kz-text);
   --g-panel: var(--kz-surface2);
+  --g-entry: #FFEB3B; /* nến vào lệnh tô vàng, giống 'Color the entry candle' trên TradingView */
 }
+[data-theme="light"] { --g-entry: #E0A800; }
 
 /* ---------- bố cục ---------- */
 .guide-hero { padding: 46px 0 8px; }
@@ -58,13 +60,21 @@
 .g-win { fill: rgba(0, 200, 110, 0.28); stroke: var(--g-up); }
 .g-loss { fill: rgba(255, 60, 90, 0.25); stroke: var(--g-dn); }
 .g-gold { fill: rgba(243, 190, 98, 0.85); stroke: var(--kz-gold); }
-.g-lbl { stroke-width: 0; }
-.g-lbl.g-buy { fill: #12806B; }
-.g-lbl.g-sell { fill: #B0203F; }
-.g-lbl.g-smc { fill: #2E5E86; }
-.g-lbl.g-gray { fill: #5E6474; }
-.g-lbl.g-gold { fill: #B98319; }
-.g-lbl-t { font: 700 10.5px/1 var(--f-mono); fill: #FFFFFF; }
+/* nhãn tín hiệu: nền trong suốt ~88% để vẫn thấy nến phía sau */
+.g-lbl { --lc: #12806B; fill: var(--lc); fill-opacity: 0.12; stroke: var(--lc); stroke-width: 1.3; stroke-opacity: 0.9; }
+.g-lbl.g-arrow { fill-opacity: 0.55; stroke: none; }
+.g-lbl.g-buy { --lc: var(--g-up); }
+.g-lbl.g-sell { --lc: var(--g-dn); }
+.g-lbl.g-smc { --lc: #5AA9E6; }
+.g-lbl.g-gray { --lc: #9AA0AE; }
+.g-lbl.g-gold { --lc: var(--kz-gold); }
+.g-lbl-t { font: 800 10.5px/1 var(--f-mono); fill: var(--kz-strong); paint-order: stroke; stroke: var(--g-panel); stroke-width: 3px; stroke-linejoin: round; }
+.g-t-buy { fill: var(--g-up); }
+.g-t-sell { fill: var(--g-dn); }
+.g-t-smc { fill: #7CC0F2; }
+.g-t-gold { fill: var(--kz-gold); }
+[data-theme="light"] .g-t-smc { fill: #1F5F96; }
+[data-theme="light"] .g-lbl.g-smc { --lc: #2C78B8; }
 .g-note { fill: var(--kz-gold); }
 .g-note-t { font: 800 10.5px/1 var(--f-mono); fill: #0B0E14; }
 

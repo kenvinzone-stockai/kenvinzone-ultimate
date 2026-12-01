@@ -154,9 +154,10 @@
       txt(lay.lines, X(9), Y(e[9]) + 16, sc.ema[1], { class: 'g-small', fill: C.gold, 'text-anchor': 'middle' });
     }
     // nến
+    const entryBars = new Set(marks.filter((m) => m && (m.t === 'bg' || (m.t === 'label' && /buy|sell|smc/.test(m.kind || (m.side === 'dn' ? 'sell' : 'buy')) && !m.noEntry))).map((m) => m.i));
     c.forEach((b, i) => {
-      const up = b.c >= b.o, x = X(i), dim = sc.dim !== false && d.storm[i] && sc.storm !== false;
-      const col = up ? C.up : C.dn;
+      const up = b.c >= b.o, x = X(i), ent = entryBars.has(i), dim = !ent && sc.dim !== false && d.storm[i] && sc.storm !== false;
+      const col = ent ? 'var(--g-entry)' : up ? C.up : C.dn;
       const gg = el('g', { opacity: dim ? 0.55 : 1 }, lay.candles);
       el('line', { x1: x, x2: x, y1: Y(b.h), y2: Y(b.l), stroke: col, 'stroke-width': 1.2 }, gg);
       const y1 = Y(Math.max(b.o, b.c)), y2 = Y(Math.min(b.o, b.c));
@@ -226,9 +227,9 @@
     const arr = Array.isArray(lines) ? lines : [lines];
     const w = Math.max(...arr.map((s) => s.length)) * 6.6 + 16, h = arr.length * 14 + 8;
     const top = up ? y + 7 : y - 7 - h;
-    el('path', { d: up ? `M${x},${y} L${x - 6},${y + 7} L${x + 6},${y + 7} Z` : `M${x},${y} L${x - 6},${y - 7} L${x + 6},${y - 7} Z`, class: 'g-lbl g-' + kind }, g);
+    el('path', { d: up ? `M${x},${y} L${x - 6},${y + 7} L${x + 6},${y + 7} Z` : `M${x},${y} L${x - 6},${y - 7} L${x + 6},${y - 7} Z`, class: 'g-lbl g-arrow g-' + kind }, g);
     el('rect', { x: x - w / 2, y: top, width: w, height: h, rx: 5, class: 'g-lbl g-' + kind }, g);
-    arr.forEach((s, k) => txt(g, x, top + 15 + k * 14, s, { class: 'g-lbl-t', 'text-anchor': 'middle' }));
+    arr.forEach((s, k) => txt(g, x, top + 15 + k * 14, s, { class: 'g-lbl-t g-t-' + kind, 'text-anchor': 'middle' }));
   }
   function blockMark(g, x, y, up) {
     const top = up ? y + 4 : y - 22;
@@ -334,7 +335,7 @@
     marks: (d) => {
       const i = 26, b = d.c[i], lim = (b.h + b.l) / 2;
       let fill = -1; for (let k = i + 1; k < d.c.length; k++) if (d.c[k].l <= lim) { fill = k; break; }
-      const out = [{ t: 'label', i, side: 'dn', text: ['⚡ 1st BREAK', 'BUY · 78', '⏳ LIMIT 50%'], kind: 'buy' }, { t: 'hline', i0: i, i1: Math.max(fill, i + 6), y: lim, text: 'LIMIT 50%' }];
+      const out = [{ t: 'label', i, side: 'dn', text: ['⚡ 1st BREAK', 'BUY · 78', '⏳ LIMIT 50%'], kind: 'buy', noEntry: true }, { t: 'hline', i0: i, i1: Math.max(fill, i + 6), y: lim, text: 'LIMIT 50%' }];
       if (fill > 0) out.push({ t: 'ring', i: fill, y: lim, r: 10 }, { t: 'bg', i: fill, dir: 1 }, { t: 'text', i: fill + 1, y: lim - 2.2, text: 'khớp lệnh', color: 'var(--kz-gold)' });
       return out;
     },
