@@ -8,6 +8,9 @@
   --g-storm: var(--kz-storm);
   --g-ink: var(--kz-text);
   --g-panel: var(--kz-surface2);
+  /* màu theme mặc định của chỉ báo (Custom Up / Down) cho đường trailing, mây và nhãn */
+  --g-tup: #34B8D4;
+  --g-tdn: #C2185B;
   --g-entry: #FFEB3B; /* nến vào lệnh tô vàng, giống 'Color the entry candle' trên TradingView */
 }
 [data-theme="light"] { --g-entry: #E0A800; }
@@ -63,18 +66,17 @@
 /* nhãn tín hiệu: nền trong suốt ~88% để vẫn thấy nến phía sau */
 .g-lbl { --lc: #12806B; fill: var(--lc); fill-opacity: 0.12; stroke: var(--lc); stroke-width: 1.3; stroke-opacity: 0.9; }
 .g-lbl.g-arrow { fill-opacity: 0.55; stroke: none; }
-.g-lbl.g-buy { --lc: var(--g-up); }
-.g-lbl.g-sell { --lc: var(--g-dn); }
-.g-lbl.g-smc { --lc: #5AA9E6; }
+.g-lbl.g-buy { --lc: var(--g-tup); }
+.g-lbl.g-sell { --lc: var(--g-tdn); }
+.g-lbl.g-smc { --lc: var(--g-tup); }
 .g-lbl.g-gray { --lc: #9AA0AE; }
 .g-lbl.g-gold { --lc: var(--kz-gold); }
 .g-lbl-t { font: 800 10.5px/1 var(--f-mono); fill: var(--kz-strong); paint-order: stroke; stroke: var(--g-panel); stroke-width: 3px; stroke-linejoin: round; }
-.g-t-buy { fill: var(--g-up); }
-.g-t-sell { fill: var(--g-dn); }
-.g-t-smc { fill: #7CC0F2; }
+.g-t-buy { fill: var(--kz-strong); }
+.g-t-sell { fill: var(--kz-strong); }
+.g-t-smc { fill: var(--kz-strong); }
 .g-t-gold { fill: var(--kz-gold); }
-[data-theme="light"] .g-t-smc { fill: #1F5F96; }
-[data-theme="light"] .g-lbl.g-smc { --lc: #2C78B8; }
+.g-lbl.g-buy, .g-lbl.g-sell, .g-lbl.g-smc { fill-opacity: 0.12; }
 .g-note { fill: var(--kz-gold); }
 .g-note-t { font: 800 10.5px/1 var(--f-mono); fill: #0B0E14; }
 
@@ -88,9 +90,8 @@
 .sig { border: 1px solid var(--kz-line); background: var(--kz-surface); border-radius: 18px; padding: 18px; margin-top: 18px; }
 .sig-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .sig-head h3 { margin: 0; font-size: 18px; }
-.sig-head .sig-lbl { font: 700 12px/1 var(--f-mono); padding: 6px 9px; border-radius: 7px; color: #fff; background: #12806B; }
-.sig-head .sig-lbl.smc { background: #2E5E86; }
-.sig-head .sig-lbl.sell { background: #B0203F; }
+.sig-head .sig-lbl { --lc: var(--g-tup); font: 700 12px/1 var(--f-mono); padding: 6px 9px; border-radius: 7px; color: var(--kz-strong); background: color-mix(in srgb, var(--lc) 14%, transparent); border: 1.3px solid var(--lc); }
+.sig-head .sig-lbl.sell { --lc: var(--g-tdn); }
 .sig-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 4px; }
 .sig dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; margin: 14px 0 0; }
 @media (max-width: 760px) { .sig dl { grid-template-columns: 1fr; } }

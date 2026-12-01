@@ -72,7 +72,7 @@
     return e;
   }
   function txt(parent, x, y, s, attrs) { const t = el('text', Object.assign({ x, y }, attrs), parent); t.textContent = s; return t; }
-  const C = { up: 'var(--g-up)', dn: 'var(--g-dn)', storm: 'var(--g-storm)', gold: 'var(--kz-gold)', cyan: 'var(--kz-cyan)', violet: 'var(--kz-violet)', ink: 'var(--g-ink)', mut: 'var(--kz-muted)' };
+  const C = { up: 'var(--g-up)', dn: 'var(--g-dn)', tup: 'var(--g-tup)', tdn: 'var(--g-tdn)', storm: 'var(--g-storm)', gold: 'var(--kz-gold)', cyan: 'var(--kz-cyan)', violet: 'var(--kz-violet)', ink: 'var(--g-ink)', mut: 'var(--kz-muted)' };
 
   function render(fig, sc) {
     const d = analyse(sc);
@@ -115,7 +115,7 @@
       for (let i = 7; i < n; i++) {
         const a1 = d.t1.line[i - 1], b1 = d.t1.line[i], a2 = d.t2.line[i - 1], b2 = d.t2.line[i];
         if (d.t1.dir[i] !== d.t1.dir[i - 1] || d.t2.dir[i] !== d.t2.dir[i - 1]) continue;
-        const col = d.storm[i] ? C.storm : d.t1.dir[i] > 0 ? C.up : C.dn;
+        const col = d.storm[i] ? C.storm : d.t1.dir[i] > 0 ? C.tup : C.tdn;
         el('polygon', { points: `${X(i - 1)},${Y(a1)} ${X(i)},${Y(b1)} ${X(i)},${Y(b2)} ${X(i - 1)},${Y(a2)}`, fill: col, opacity: d.storm[i] ? 0.3 : 0.17 }, lay.cloud);
       }
     }
@@ -140,7 +140,7 @@
             p += (start ? 'M' : 'L') + X(i).toFixed(1) + ',' + Y(tr.line[i]).toFixed(1);
             if (i + 1 < n && m[i + 1]) p += 'L' + X(i + 1).toFixed(1) + ',' + Y(tr.line[i]).toFixed(1);
           }
-          if (p) el('path', { d: p, class: cls, stroke: s > 0 ? C.up : C.dn }, lay.lines);
+          if (p) el('path', { d: p, class: cls, stroke: s > 0 ? C.tup : C.tdn }, lay.lines);
         }
       };
       if (sc.t2Show !== false) draw(d.t2, 't2');
@@ -167,8 +167,8 @@
     // nhãn giá trailing
     if (sc.lines !== false && sc.tags !== false) {
       const i = n - 1;
-      priceTag(lay.marks, W - PADR + 6, Y(d.t1.line[i]), 'T-SL1', d.t1.dir[i] > 0 ? C.up : C.dn);
-      if (sc.t2Show !== false) priceTag(lay.marks, W - PADR + 6, Y(d.t2.line[i]), 'T-SL2', d.t2.dir[i] > 0 ? C.up : C.dn, true);
+      priceTag(lay.marks, W - PADR + 6, Y(d.t1.line[i]), 'T-SL1', d.t1.dir[i] > 0 ? C.tup : C.tdn);
+      if (sc.t2Show !== false) priceTag(lay.marks, W - PADR + 6, Y(d.t2.line[i]), 'T-SL2', d.t2.dir[i] > 0 ? C.tup : C.tdn, true);
     }
 
     // các đánh dấu
