@@ -8,7 +8,9 @@
   --g-storm: var(--kz-storm);
   --g-ink: var(--kz-text);
   --g-panel: var(--kz-surface2);
+  --g-entry: #FFEB3B; /* nến vào lệnh tô vàng, giống 'Color the entry candle' trên TradingView */
 }
+[data-theme="light"] { --g-entry: #E0A800; }
 
 /* ---------- bố cục ---------- */
 .guide-hero { padding: 46px 0 8px; }
