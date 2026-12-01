@@ -226,9 +226,9 @@
     const arr = Array.isArray(lines) ? lines : [lines];
     const w = Math.max(...arr.map((s) => s.length)) * 6.6 + 16, h = arr.length * 14 + 8;
     const top = up ? y + 7 : y - 7 - h;
-    el('path', { d: up ? `M${x},${y} L${x - 6},${y + 7} L${x + 6},${y + 7} Z` : `M${x},${y} L${x - 6},${y - 7} L${x + 6},${y - 7} Z`, class: 'g-lbl g-' + kind }, g);
+    el('path', { d: up ? `M${x},${y} L${x - 6},${y + 7} L${x + 6},${y + 7} Z` : `M${x},${y} L${x - 6},${y - 7} L${x + 6},${y - 7} Z`, class: 'g-lbl g-arrow g-' + kind }, g);
     el('rect', { x: x - w / 2, y: top, width: w, height: h, rx: 5, class: 'g-lbl g-' + kind }, g);
-    arr.forEach((s, k) => txt(g, x, top + 15 + k * 14, s, { class: 'g-lbl-t', 'text-anchor': 'middle' }));
+    arr.forEach((s, k) => txt(g, x, top + 15 + k * 14, s, { class: 'g-lbl-t g-t-' + kind, 'text-anchor': 'middle' }));
   }
   function blockMark(g, x, y, up) {
     const top = up ? y + 4 : y - 22;
