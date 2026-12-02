@@ -458,11 +458,22 @@
           const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 14000);
           const res = await fetch(KZ_FORM_ENDPOINT, {
             method: 'POST', signal: ctrl.signal,
-            body: JSON.stringify({ product: 'AURORA_BABYBUMP_ULTIMATE', plan, tv, email, contact, lang: currentLang, page: location.href, website: $('fWeb').value })
+            body: JSON.stringify({ product: 'ULTIMATE', plan, tv, email, contact, lang: currentLang, page: location.href, website: $('fWeb').value })
           });
           clearTimeout(tm);
           const out = await res.json();
           if (out.ok) sent = true;
+          else if (out.error === 'tv' || out.error === 'email' || out.error === 'rate') {
+            const en = currentLang === 'en';
+            const msg = {
+              tv: en ? 'Invalid TradingView username.' : 'TradingView username không hợp lệ.',
+              email: en ? 'Invalid email address.' : 'Email không hợp lệ.',
+              rate: en ? 'Too many requests. Please try again in 10 minutes or message us on Telegram.' : 'Bạn đã gửi nhiều lần. Vui lòng thử lại sau 10 phút hoặc nhắn Telegram.'
+            }[out.error];
+            $('fErr').textContent = msg; $('fErr').hidden = false;
+            btn.disabled = false; btn.textContent = old;
+            return;
+          }
         } catch (_) {}
         btn.disabled = false; btn.textContent = old;
       }
