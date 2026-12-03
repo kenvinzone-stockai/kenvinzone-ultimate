@@ -179,3 +179,6 @@
 .ss-case p { margin: 6px 0 0; font-size: 13.5px; color: var(--kz-text2); }
 .ss-hint { display: none; color: var(--kz-gold); }
 @media (max-width: 760px) { .ss-hint { display: inline; } }
+/* Bản tiếng Anh: chữ do CSS tạo ra */
+html[lang="en"] .vid.soon::before { content: 'COMING SOON'; }
+@media (max-width: 640px) { html[lang="en"] .gfig figcaption::before { content: '↔ Swipe to see the whole figure · '; } }
