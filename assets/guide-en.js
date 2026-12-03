@@ -304,7 +304,9 @@ window.KZ_GUIDE_EN = {
  "g301": "Entry · SL · 1R · 2R box",
  "g302": "Scale",
  "g303": "Webhook JSON for bots / EAs",
- "g304": "Timeframe"
+ "g304": "Timeframe",
+ "g305": "How it forms",
+ "g306": "① 1st BREAK: T-SL1 flips up. ② A deep pullback flips T-SL1 <strong>down</strong>, so the red line sits above price; the earlier trade has usually exited on ✕ T-SL2 or its SL. ③ Price breaks back above T-SL1 and T-SL1 flips up again, while EMA144 is still above EMA200 (same cycle): <code>2nd BREAK</code>. Without the T-SL1 flip down there is no second breakout.",
 };
 window.KZ_GUIDE_ATTR_EN = {
  "Menu chính": "Main menu",

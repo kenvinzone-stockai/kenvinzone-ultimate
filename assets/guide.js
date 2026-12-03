@@ -319,18 +319,21 @@
     },
   };
 
-  // 4) 2nd BREAK sau cú quét thanh khoản
+  // 4) 2nd BREAK: 1st BREAK → nhịp hồi sâu làm T-SL1 ĐẢO XUỐNG (đường đỏ phía trên giá) → giá phá lên lại T-SL1 lần 2
+  //    trong cùng chu kỳ EMA144/200 tăng = 2nd BREAK (💎 khi trước đó có cú quét thanh khoản)
   S.break2 = {
-    t1: [14, 6.5],
-    candles: build(100, [[12, 96, 1.0], [10, 106, 1.0], [8, 101.4, 1.0], [20, 118, 1.0]], 41, { 29: { l: 98.6 } }),
+    candles: build(100, [[12, 96, 1.0], [10, 107, 1.0], [9, 99.5, 1.0], [4, 100.5, 0.8], [18, 117, 1.0]], 41, { 35: { l: 98.2 } }),
     marks: (d) => {
-      const f1 = clear(d, lastFlip(d.t1.dir, 1, 8), 1);
-      const hh = Math.max(...d.c.slice(f1, 23).map((b) => b.h));
-      let f2 = -1; for (let i = 30; i < d.c.length - 3; i++) if (d.c[i].c > hh && !d.storm[i]) { f2 = i; break; }
+      const f1 = lastFlip(d.t1.dir, 1, 8);                  // T-SL1 đảo lên lần 1
+      const fd = lastFlip(d.t1.dir, -1, f1 + 1);            // T-SL1 đảo xuống trong nhịp hồi
+      const f2 = clear(d, lastFlip(d.t1.dir, 1, fd + 1), 1); // phá lên lại lần 2
+      let x1 = -1; for (let i = f1 + 1; i < fd; i++) if (d.t2.dir[i] < 0) { x1 = i; break; }
       const out = [];
       if (f1 > 0) out.push({ t: 'label', i: f1, text: ['⚡ 1st BREAK', 'BUY · 71'], kind: 'buy' });
-      out.push({ t: 'ring', i: 29, y: 98.9, r: 12 }, { t: 'text', i: 29, y: 96.9, text: L('quét thanh khoản', 'liquidity sweep'), color: 'var(--kz-gold)' });
-      if (f2 > 0) out.push({ t: 'bg', i: f2, dir: 1 }, { t: 'label', i: f2, side: 'dn', text: ['💎 2nd BREAK', 'BUY A · 80'], kind: 'buy' });
+      if (x1 > 0) out.push({ t: 'x', i: x1, y: d.c[x1].c, kind: 'win' });
+      if (fd > 0) out.push({ t: 'text', i: fd + 2, y: d.t1.line[fd] + 1.4, text: L('T-SL1 đảo chiều ▼', 'T-SL1 flips down ▼'), color: 'var(--g-dn)' });
+      out.push({ t: 'ring', i: 35, y: 98.6, r: 11 }, { t: 'text', i: 33, y: 96.0, text: L('quét thanh khoản', 'liquidity sweep'), color: 'var(--kz-gold)' });
+      if (f2 > 0) out.push({ t: 'bg', i: f2, dir: 1 }, { t: 'label', i: f2, text: ['💎 2nd BREAK', 'BUY A · 80'], kind: 'buy' }, planAt(d, f2, 10, 1));
       return out;
     },
   };
