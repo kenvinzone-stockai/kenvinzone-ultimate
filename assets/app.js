@@ -47,7 +47,7 @@
     'nav.guide': 'User Guide',
     'nav.back': '← Ultimate Home',
     'nav.cta': '3-Day Free Trial',
-    'hero.badge': 'FLAGSHIP COMMERCIAL V1.0 · 1 SCRIPT = 2 FULL SYSTEMS',
+    'hero.badge': 'FLAGSHIP COMMERCIAL V1.3 · 1 SCRIPT = 2 FULL SYSTEMS',
     'hero.title': 'The Ultimate Fusion of <span class="grad-gold">AURORA PRO</span> × <span class="grad-em">BABYBUMP CLOUD</span>',
     'hero.sub': '<strong>One single TradingView Invite-only script</strong> uniting Institutional Trend &amp; SMC (<strong>Order Block, FVG, 1st/2nd Break, SUNNY, Pullback, Family Score V11</strong>) with Pro Scalper <strong>DUAL-1234</strong> (<strong>Kumo Cloud, Storm Filter ⛈, 4-Setup Scaling &amp; Guard Line T-SL2</strong>).',
     'hero.c1': '👑 4 Master Presets',
@@ -78,7 +78,7 @@
     's5.title': 'Simple Transparent Access — Manual Renewal, Zero Auto-Billing',
     's5.sub': 'Start with a 3-day free trial on your own TradingView chart before choosing a membership plan.',
     's6.eyebrow': '06 · Frequently Asked Questions',
-    's6.title': 'Everything You Need to Know About ULTIMATE V1.0',
+    's6.title': 'Everything You Need to Know About ULTIMATE V1.3',
     'cine.eyebrow': '🎬 Cinema Motion Replay · Candle-by-Candle',
     'cine.title': 'Watch Both Engines Work Together in Real Time',
     'cine.sub': 'Press Auto-Play or scrub the timeline to see how ULTIMATE locks out Storm Zones ⛈, sweeps SMC liquidity, illuminates Entry Background Highlight, scales 4 DUAL-1234 positions, and protects capital with T-SL2 Guard.',
@@ -673,7 +673,7 @@
   if (cineSvg) {
     const SCENARIOS = {
       A: {
-        sym: 'XAUUSD · M5 · ULTIMATE COMMERCIAL V1.0',
+        sym: 'XAUUSD · M5 · ULTIMATE COMMERCIAL V1.3',
         bars: [
           // [open, high, low, close, tsl1, tsl2, storm]
           [42, 46, 39, 43, 38, 45, true],

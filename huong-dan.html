@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Hướng Dẫn Sử Dụng KZ AURORA PRO × BABYBUMP ULTIMATE — KenvinZone</title>
-<meta name="description" content="Hướng dẫn chi tiết KZ AURORA PRO × BABYBUMP ULTIMATE V1.2: đọc biểu đồ, Mây Kumo &amp; Vùng Bão, minh họa từng tín hiệu 1st/2nd BREAK, Pullback, SUNNY, SMC RETEST/SWEEP/IFVG, BabyBump 1–4, quản lý lệnh 60/40 + thoát sớm T-SL2, Dashboard, cảnh báo và Webhook JSON." />
+<meta name="description" content="Hướng dẫn chi tiết KZ AURORA PRO × BABYBUMP ULTIMATE V1.3: đọc biểu đồ, Mây Kumo &amp; Vùng Bão, trạng thái mây đa khung ⛅ STORM, minh họa từng tín hiệu 1st/2nd BREAK, Pullback, SUNNY, SMC RETEST/SWEEP/IFVG, BabyBump 1–4, quản lý lệnh 60/40 + thoát sớm T-SL2, Dashboard, cảnh báo và Webhook JSON." />
 <link rel="canonical" href="https://ultimate.kenvinzone.com/huong-dan.html" />
 <meta name="theme-color" content="#040914" />
 <meta property="og:title" content="Hướng dẫn KZ AURORA PRO × BABYBUMP ULTIMATE" />
-<meta property="og:description" content="Minh họa từng tín hiệu, Mây Bão, quản lý lệnh và cảnh báo — phiên bản V1.2." />
+<meta property="og:description" content="Minh họa từng tín hiệu, Mây Bão, quản lý lệnh, cảnh báo và trạng thái mây đa khung ⛅ STORM — phiên bản V1.3." />
 <meta property="og:url" content="https://ultimate.kenvinzone.com/huong-dan.html" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23040914'/%3E%3Cpath d='M4 20L10 14L15 18L24 7' stroke='%23F3BE62' stroke-width='2.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='7' r='2.4' fill='%2300E676'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -56,7 +56,7 @@
 </header>
 
 <div class="wrap guide-hero">
-  <span class="tag tag-gold">TÀI LIỆU CHÍNH THỨC · PHIÊN BẢN V1.2</span>
+  <span class="tag tag-gold">TÀI LIỆU CHÍNH THỨC · PHIÊN BẢN V1.3</span>
   <h1 style="margin-top:12px">Hướng dẫn sử dụng KZ AURORA PRO × BABYBUMP ULTIMATE</h1>
   <p class="lead">Từ lúc thêm chỉ báo vào chart đến lúc đọc từng tín hiệu, quản lý lệnh và cài cảnh báo. Mỗi loại tín hiệu đều có hình minh họa: nhãn trông thế nào, xuất hiện khi nào, đặt SL ở đâu và nên tránh điều gì.</p>
   <div class="chips">
@@ -65,6 +65,7 @@
     <span class="tag tag-cy">🔁 💧 ⇄ SMC</span>
     <span class="tag tag-em">🤰 BabyBump 1–4</span>
     <span class="tag tag-vi">⛈ Mây Bão</span>
+    <span class="tag tag-cy">⛅ STORM 7 khung · Mới V1.3</span>
     <span class="tag tag-gold">✕ Thoát sớm T-SL2</span>
   </div>
 </div>
@@ -78,6 +79,7 @@
         <a href="#cai-dat">2. Cài đặt &amp; chế độ chiến lược</a>
         <a href="#doc-chart">3. Đọc biểu đồ trong 30 giây</a>
         <a href="#may-bao">4. Mây Kumo &amp; Vùng Bão ⛈</a>
+        <a class="toc-sub" href="#storm-mtf">⛅ STORM 7 khung (V1.3)</a>
         <a href="#tin-hieu">5. Thư viện tín hiệu</a>
         <a class="toc-sub" href="#sig-break1">⚡ 1st BREAK</a>
         <a class="toc-sub" href="#sig-break2">💎 2nd BREAK</a>
@@ -170,7 +172,7 @@
           <div class="tbl-wrap"><table class="kv">
             <thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th><th>Rê chuột để xem</th></tr></thead>
             <tbody>
-              <tr><td>⚡ 1st BREAK · 💎 2nd BREAK</td><td>Tín hiệu phá vỡ xu hướng của AURORA. 💎 = có cú quét thanh khoản trước đó.</td><td>Score, các nhóm điểm, Entry/SL/TP</td></tr>
+              <tr><td>⚡ 1st BREAK · 💎 2nd BREAK</td><td>Tín hiệu phá vỡ xu hướng của AURORA. 💎 = có cú quét thanh khoản trước đó (cần <code>Tier 3 mode = Stats only</code>).</td><td>Score, các nhóm điểm, Entry/SL/TP</td></tr>
               <tr><td>☀ SUNNY</td><td>Tiếp diễn xu hướng sau nhịp hồi</td><td>Score, SL, TP</td></tr>
               <tr><td>🔁 RETEST · 💧 SWEEP · ⇄ IFVG</td><td>Setup cấu trúc SMC thuận xu hướng. <code>Q</code> = SMC Quality.</td><td>Vùng cấu trúc, SL cấu trúc</td></tr>
               <tr><td>BUY / SELL / B1 / S2·3</td><td>Tín hiệu BabyBump. <code>BUY</code>/<code>SELL</code> = mọi Setup đồng thuận; <code>B1·3</code> = chỉ Setup 1 và 3.</td><td>Setup, Score, Entry, SL, TP</td></tr>
@@ -196,6 +198,62 @@
           <figure class="gfig" data-fig="storm" data-caption="Hình 4.1 — Giá chui vào mây (⛈ STORM IN), các setup trong mây bị chặn ⛔, rồi thoát mây đi lên (☀ BREAK CLOUD UP)."></figure>
           <figure class="gfig" data-fig="blocked" data-caption="Hình 4.2 — Setup xuất hiện trong Vùng Bão chỉ hiện ⛔. Tín hiệu thật chỉ đến khi trời quang trở lại."></figure>
           <div class="callout storm"><b>Rê chuột vào ⛔</b> sẽ thấy: tên setup (ví dụ <code>⛔ BABYBUMP BUY S1·3 filtered</code>) và lý do, ví dụ <code>• ⛈ Grey Cloud zone (Storm Zone - stuck between T-SL1 &amp; T-SL2)</code>, phiên bị lọc, Score thấp hoặc SL quá xa.</div>
+
+          <div id="storm-mtf" style="scroll-margin-top:90px"></div>
+          <h3 style="margin-top:28px">⛅ STORM STATUS — trạng thái mây trên 7 khung thời gian <span class="tag tag-cy" style="vertical-align:middle">MỚI V1.3</span></h3>
+          <p>Vùng Bão trên chart chỉ cho biết tình trạng của <strong>khung đang xem</strong>. Từ V1.3, Dashboard có thêm <strong>một cột bên phải</strong> cho biết giá đang nằm ở đâu so với đám mây trên 7 khung cùng lúc: <strong>M1 · M5 · M15 · M30 · H1 · H4 · D1</strong>. Cách tính giống hệt Vùng Bão trên chart (cùng T-SL1, T-SL2), chỉ áp lên từng khung.</p>
+          <figure class="ssfig">
+            <div class="ss-scroll">
+              <table class="ss-dash" aria-label="Dashboard Mini với cột STORM">
+                <tr><td colspan="3" class="hd">⚡ KZ AURORA x BABYBUMP PRO · FOREX · Core · Setups</td><td class="sh new">⛅ STORM</td></tr>
+                <tr><td colspan="3" class="bias">⏸ WAIT – SIDEWAY</td><td class="ss-k new">M1&#8199; ⛈</td></tr>
+                <tr><td class="l">Trend</td><td class="up">Main ▲ UP</td><td class="dnl">T-SL ▼ · HTF 48%</td><td class="ss-r new">M5&#8199; ☀▼</td></tr>
+                <tr><td colspan="3" class="wait">⏳ WAITING 1st BREAK / SUNNY BUY</td><td class="ss-k new">M15 ⛈</td></tr>
+                <tr><td class="l">Trigger</td><td colspan="2" class="gr">BRK 6.92 ATR · SUN 3.58 ATR</td><td class="ss-r new">M30 ☀▼</td></tr>
+                <tr><td class="l">Checks</td><td colspan="2" class="bad">Score 38 ✗ · Vol off · 🇬🇧 London ✓</td><td class="ss-g new">H1&#8199; ☀▲</td></tr>
+                <tr><td class="l">Stop</td><td colspan="2" class="gr">T-SL 27279.7 (0.09%)</td><td class="ss-g new">H4&#8199; ☀▲</td></tr>
+                <tr><td class="l">Last</td><td colspan="2" class="gr">SMC IFVG BUY · 54 · Q41 · T3 44 · 57 bars ago</td><td class="ss-g new">D1&#8199; ☀▲</td></tr>
+              </table>
+            </div>
+            <figcaption><span class="ss-hint">↔ Vuốt ngang để xem cả bảng · </span>Hình 4.3 — Dashboard Mini với cột ⛅ STORM (viền vàng chỉ để đánh dấu phần mới). Ví dụ US100: khung nhỏ đang bão / điều chỉnh giảm, H1 – D1 vẫn trời quang đi lên.</figcaption>
+          </figure>
+
+          <div class="tbl-wrap" style="margin-top:14px"><table class="kv">
+            <thead><tr><th>Ô hiển thị</th><th>Nghĩa là</th><th>Gợi ý hành động</th></tr></thead>
+            <tbody>
+              <tr><td><span class="ss-mark ss-g">H1 ☀▲</span></td><td><strong>Giá trên mây</strong>, T-SL1 và T-SL2 cùng hướng lên.</td><td>Khung này ủng hộ lệnh BUY.</td></tr>
+              <tr><td><span class="ss-mark ss-r">M5 ☀▼</span></td><td><strong>Giá dưới mây</strong>, T-SL1 và T-SL2 cùng hướng xuống.</td><td>Khung này ủng hộ lệnh SELL.</td></tr>
+              <tr><td><span class="ss-mark ss-k">M15 ⛈</span></td><td><strong>Giá trong mây</strong>, hoặc 2 đường T-SL ngược chiều nhau (rê chuột vào ô để biết trường hợp nào).</td><td>Khung này đang sideway — chờ trời quang.</td></tr>
+            </tbody>
+          </table></div>
+
+          <h4 style="margin:20px 0 4px">Đọc nhanh theo 3 tình huống thường gặp</h4>
+          <div class="ss-cases">
+            <div class="ss-case">
+              <h4>① Đồng thuận mạnh — mọi khung cùng màu</h4>
+              <div class="ss-strip"><span class="ss-mark ss-g">M1 ☀▲</span><span class="ss-mark ss-g">M5 ☀▲</span><span class="ss-mark ss-g">M15 ☀▲</span><span class="ss-mark ss-g">M30 ☀▲</span><span class="ss-mark ss-g">H1 ☀▲</span><span class="ss-mark ss-g">H4 ☀▲</span><span class="ss-mark ss-g">D1 ☀▲</span></div>
+              <p>Xu hướng tăng rõ trên mọi khung. Ưu tiên các tín hiệu BUY (BREAK, SUNNY, SMC, BabyBump); tránh bắt đỉnh bằng lệnh SELL ngược trend.</p>
+            </div>
+            <div class="ss-case">
+              <h4>② Khung nhỏ đang bão, khung lớn trời quang — chờ</h4>
+              <div class="ss-strip"><span class="ss-mark ss-k">M1 ⛈</span><span class="ss-mark ss-r">M5 ☀▼</span><span class="ss-mark ss-k">M15 ⛈</span><span class="ss-mark ss-r">M30 ☀▼</span><span class="ss-mark ss-g">H1 ☀▲</span><span class="ss-mark ss-g">H4 ☀▲</span><span class="ss-mark ss-g">D1 ☀▲</span></div>
+              <p>Khung lớn vẫn tăng nhưng khung nhỏ đang điều chỉnh hoặc đi ngang. Đừng vội vào lệnh: chờ M1 – M15 thoát mây và chuyển lại xanh — đó thường là lúc các tín hiệu BUY theo trend xuất hiện.</p>
+            </div>
+            <div class="ss-case">
+              <h4>③ Các khung lớn mâu thuẫn nhau — đứng ngoài hoặc giảm khối lượng</h4>
+              <div class="ss-strip"><span class="ss-mark ss-g">M1 ☀▲</span><span class="ss-mark ss-g">M5 ☀▲</span><span class="ss-mark ss-k">M15 ⛈</span><span class="ss-mark ss-g">M30 ☀▲</span><span class="ss-mark ss-k">H1 ⛈</span><span class="ss-mark ss-r">H4 ☀▼</span><span class="ss-mark ss-k">D1 ⛈</span></div>
+              <p>H1 – D1 đang bão hoặc ngược chiều nhau: nhịp tăng ở khung nhỏ dễ chỉ là hồi kỹ thuật. Nếu vẫn giao dịch, hãy giảm khối lượng và chốt lời sớm ở TP1.</p>
+            </div>
+          </div>
+
+          <div class="callout"><b>Cài đặt</b> (nhóm <code>⛅ STORM STATUS · MTF</code>, ở cuối danh sách cài đặt):
+            <ul class="ticks" style="margin:8px 0 0">
+              <li><strong>Show Storm Status column</strong> — bật / tắt cột (mặc định bật). Cột chỉ hiện khi Dashboard đang bật.</li>
+              <li><strong>Status source</strong> — <em>Live</em> (mặc định): khung lớn đọc theo nến đang chạy, phản ứng ngay nhưng có thể đổi trước khi nến đó đóng. <em>Confirmed</em>: đọc theo nến khung lớn đã đóng — ổn định hơn, chậm hơn.</li>
+              <li><strong>Đổi khung</strong>: 7 ô lấy từ nhóm <code>Extra Timeframes</code> — Time frame 1 · 3 · 5 · 6 · 7 · 8 · 9.</li>
+            </ul>
+          </div>
+          <div class="callout storm"><b>Lưu ý:</b> cột ⛅ STORM chỉ để <strong>quan sát</strong>, không làm thay đổi hay chặn tín hiệu. Bộ lọc thật vẫn là Vùng Bão của khung đang xem. Cột chiếm 8 dòng trên cùng của Dashboard; khi đang có lệnh (Dashboard Mini ngắn hơn) hoặc ở chế độ Compact / Full, phần còn lại bên dưới cột để trống là bình thường.</div>
         </section>
 
         <!-- 5 ============================================================ -->
@@ -347,7 +405,7 @@
               <tr><td>Score (Family Score)</td><td>0–100</td><td>Chấm nến tín hiệu theo 6 nhóm: Trend, Momentum, Structure, Volatility, Flow (dòng tiền / volume), Execution. In trên mọi nhãn — AURORA và BabyBump dùng chung thang.</td></tr>
               <tr><td>Hạng A</td><td>Score ≥ 80</td><td>Tín hiệu mạnh nhất, nhãn đậm màu.</td></tr>
               <tr><td>Q (SMC Quality)</td><td>0–100</td><td>Chất lượng riêng của setup SMC. Mặc định chỉ thống kê, không lọc.</td></tr>
-              <tr><td>Setup Quality · Tier 3</td><td>0–100</td><td>Lớp chất lượng nâng cao (nén → bung, FVG mới, quét thanh khoản, delta). Mặc định <em>Stats only</em>.</td></tr>
+              <tr><td>Setup Quality · Tier 3</td><td>0–100</td><td>Lớp chất lượng nâng cao (nén → bung, FVG mới, quét thanh khoản, delta). Setup Quality mặc định <em>Stats only</em>. <strong>Tier 3 mặc định Off từ V1.3</strong> để chỉ báo nhẹ hơn — tín hiệu không đổi; chuyển sang <em>Stats only</em> nếu muốn xem dấu 💎 và điểm T3.</td></tr>
             </tbody>
           </table></div>
           <div class="callout"><b>Cách dùng hợp lý:</b> để các lớp chất lượng ở chế độ <em>Stats only</em>, xem Dashboard (Full) so sánh kết quả nhóm điểm cao và thấp trên chính mã bạn giao dịch, rồi mới bật <em>Filter</em> nếu thật sự hiệu quả.</div>
@@ -369,6 +427,7 @@
               <tr><td>Checks</td><td><code>Score 39 ✗ · Vol off · Asia ✓</code></td><td>Các bộ lọc của nến hiện tại. Tất cả ✓ = nếu có tín hiệu sẽ được vào lệnh.</td></tr>
               <tr><td>Stop</td><td><code>T-SL 1.30345 (0.06%)</code></td><td>Mức SL động và % rủi ro nếu vào ngay.</td></tr>
               <tr><td>Last</td><td><code>SMC IFVG SELL · 66 · Q35</code></td><td>Tín hiệu gần nhất và cách đây bao nhiêu nến.</td></tr>
+              <tr><td>Cột ⛅ STORM <span class="tag tag-cy">V1.3</span></td><td><span class="ss-mark ss-g">H1 ☀▲</span> <span class="ss-mark ss-k">M15 ⛈</span></td><td>Trạng thái mây trên 7 khung M1 → D1: xanh = trên mây, đỏ = dưới mây, xám = trong mây. Xem <a href="#storm-mtf">mục 4 · STORM</a>.</td></tr>
             </tbody>
           </table></div>
           <p style="margin-top:10px">Chế độ <strong>Compact / Full</strong> thêm bảng 9 khung thời gian và thống kê: số lệnh, Win rate, tổng R, R trung bình, kiểu thoát lệnh (EXIT · TIME · REV · <strong>T-SL2</strong>), kết quả theo từng setup, theo phiên, Pullback so với vào ngay, Runner và <strong>BabyBump theo từng Setup S1–S4</strong>.</p>
@@ -378,7 +437,7 @@
         <section id="canh-bao">
           <span class="eyebrow">09 · Cảnh báo</span>
           <h2>9. Cảnh báo &amp; Webhook JSON</h2>
-          <h3>Danh sách cảnh báo V1.2</h3>
+          <h3>Danh sách cảnh báo (V1.2 – V1.3)</h3>
           <div class="tbl-wrap"><table class="kv">
             <thead><tr><th>Tên trong TradingView</th><th>Khi nào báo</th></tr></thead>
             <tbody>
@@ -405,11 +464,11 @@
           <h3>Webhook JSON cho Bot / EA</h3>
           <p>Chọn Condition = <strong>Any alert() function call</strong>. Chỉ báo gửi chuỗi JSON khi nến đóng cho các sự kiện: <code>ENTRY_MARKET</code>, <code>BABYBUMP_ENTRY</code>, <code>ADD_POSITION</code>, <code>PLACE_LIMIT</code>, <code>CANCEL_LIMIT</code>, <code>UPDATE_STOP</code>, <code>CLOSE_POSITION</code>, <code>RUNNER_ACTIVATED</code>, <code>RUNNER_EXIT</code>, <code>EXIT_HINT</code>. Mỗi lệnh có <code>parent_id</code> riêng để bot quản lý.</p>
           <div class="code-bar"><span>Ví dụ ENTRY_MARKET (rút gọn)</span><button type="button" class="btn btn-ghost btn-sm" data-copy="json1">📋 Copy</button></div>
-          <pre class="payload" id="json1">{"sys":"KZ_AURORA_BB","v":"1.2","ev":"ENTRY_MARKET","sym":"OANDA:XAUUSD","tf":"5","t":1764567600000,"side":"LONG","signal":"BUY","setup":"1st BREAK","grade":"A","score":84,"tp1_pct":60,"tp2_pct":40,"runner_pct":0,"parent_id":"OANDA:XAUUSD|5|1764567600000|ENTRY_MARKET","price":2650.30,"sl":2644.10,"tp1":2656.50,"tp2":2662.70}</pre>
+          <pre class="payload" id="json1">{"sys":"KZ_AURORA_BB","v":"1.3","ev":"ENTRY_MARKET","sym":"OANDA:XAUUSD","tf":"5","t":1764567600000,"side":"LONG","signal":"BUY","setup":"1st BREAK","grade":"A","score":84,"tp1_pct":60,"tp2_pct":40,"runner_pct":0,"parent_id":"OANDA:XAUUSD|5|1764567600000|ENTRY_MARKET","price":2650.30,"sl":2644.10,"tp1":2656.50,"tp2":2662.70}</pre>
           <div class="code-bar"><span>Ví dụ BABYBUMP_ENTRY</span><button type="button" class="btn btn-ghost btn-sm" data-copy="json2">📋 Copy</button></div>
-          <pre class="payload" id="json2">{"sys":"KZ_AURORA_BB","v":"1.2","ev":"BABYBUMP_ENTRY","sym":"CME_MINI:NQ1!","tf":"1","t":1764567660000,"parent_id":"CME_MINI:NQ1!|1|1764567660000|BB2","side":"LONG","setup":"S2","score":71,"price":21050.25,"sl":21031.00,"tp1":21069.50,"tp2":21088.75,"tp1_pct":60,"runner_planned":false}</pre>
+          <pre class="payload" id="json2">{"sys":"KZ_AURORA_BB","v":"1.3","ev":"BABYBUMP_ENTRY","sym":"CME_MINI:NQ1!","tf":"1","t":1764567660000,"parent_id":"CME_MINI:NQ1!|1|1764567660000|BB2","side":"LONG","setup":"S2","score":71,"price":21050.25,"sl":21031.00,"tp1":21069.50,"tp2":21088.75,"tp1_pct":60,"runner_planned":false}</pre>
           <div class="code-bar"><span>Ví dụ CLOSE_POSITION khi thoát T-SL2</span><button type="button" class="btn btn-ghost btn-sm" data-copy="json3">📋 Copy</button></div>
-          <pre class="payload" id="json3">{"sys":"KZ_AURORA_BB","v":"1.2","ev":"CLOSE_POSITION","sym":"CME_MINI:NQ1!","tf":"1","t":1764568200000,"parent_id":"CME_MINI:NQ1!|1|1764567660000|BB2","side":"LONG","reason":"T2","price":21046.00}</pre>
+          <pre class="payload" id="json3">{"sys":"KZ_AURORA_BB","v":"1.3","ev":"CLOSE_POSITION","sym":"CME_MINI:NQ1!","tf":"1","t":1764568200000,"parent_id":"CME_MINI:NQ1!|1|1764567660000|BB2","side":"LONG","reason":"T2","price":21046.00}</pre>
         </section>
 
         <!-- 10 ============================================================ -->
@@ -460,6 +519,9 @@
           <details><summary>Vì sao tôi thấy ⛔ mà không có BUY / SELL?</summary><p>Setup đã hình thành nhưng bị chặn — thường do giá trong Vùng Bão, Score thấp, phiên bị lọc hoặc SL quá xa. Rê chuột vào ⛔ để xem lý do cụ thể.</p></details>
           <details><summary>Ít tín hiệu quá?</summary><p>Có thể thị trường đang sideway (mây xám nhiều). Thử khung lớn hơn, kiểm tra <code>⚙ ENTRY FILTER PROFILE</code>, Score tối thiểu và bộ lọc phiên. Type 2 cho nhiều tín hiệu hơn Type 1.</p></details>
           <details><summary>Chart quá rối?</summary><p>Chọn <code>✨ Display style = Clean</code>, <code>Dashboard layout = Mini</code>. Tắt <code>Show filtered setups</code> nếu không muốn thấy ⛔.</p></details>
+          <details><summary>Chỉ báo tải chậm (5–7 giây)?</summary><p>Bản V1.3 đã tối ưu tốc độ tải: dữ liệu đa khung và cột ⛅ STORM dùng chung một lần lấy dữ liệu, các khung nhỏ hơn chart chỉ tính trên 2000 nến gần nhất, chữ trong tooltip chỉ tạo khi có tín hiệu, và Tier 3 mặc định Off. Nếu vẫn chậm: tắt <code>Show filtered setups</code> (bớt nhãn ⛔), dùng <code>Dashboard = Mini</code>. Chart khung giây (10s, 30s) có rất nhiều nến lịch sử nên luôn tải lâu hơn M1 trở lên.</p></details>
+          <details><summary>Vì sao không còn thấy dấu 💎 và điểm T3?</summary><p>Từ V1.3, <code>Tier 3 mode</code> mặc định là <em>Off</em> cho nhẹ. Tín hiệu, Entry, SL, TP và thống kê không đổi. Muốn xem lại 💎 (Break có quét thanh khoản) và điểm Tier 3, vào nhóm <code>V14 TIER 3 · INSTITUTIONAL QUALITY</code> và chọn <em>Stats only</em>.</p></details>
+          <details><summary>Ô ⛅ STORM của khung lớn đổi màu rồi lại đổi về?</summary><p>Ở chế độ <em>Live</em>, khung lớn đọc theo nến đang chạy nên có thể đổi trước khi nến đó đóng. Muốn ổn định, chọn <code>Status source = Confirmed</code>: ô chỉ đổi khi nến khung lớn đã đóng.</p></details>
           <details><summary>Lỗi "too many tokens" hoặc chỉ báo không tải?</summary><p>Hãy dùng phiên bản mới nhất từ Invite-only scripts (không dán mã cũ). Nếu vẫn lỗi, chụp màn hình gửi hỗ trợ.</p></details>
           <div class="callout" style="margin-top:18px"><b>Miễn trừ trách nhiệm:</b> chỉ báo là công cụ phân tích kỹ thuật và lập kế hoạch giao dịch, không phải lời khuyên đầu tư. Kết quả quá khứ không đảm bảo tương lai. Luôn quản lý vốn và thử trên tài khoản Demo trước.</div>
         </section>
@@ -494,5 +556,7 @@
 
 <script src="assets/app.js"></script>
 <script src="assets/guide.js"></script>
+<script>/* Hình 4.3: trên màn hình hẹp, cuộn sẵn tới cột ⛅ STORM ở mép phải */
+document.querySelectorAll(".ss-scroll").forEach(function (e) { e.scrollLeft = e.scrollWidth; });</script>
 </body>
 </html>
