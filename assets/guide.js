@@ -8,6 +8,10 @@
   const NS = 'http://www.w3.org/2000/svg';
   const W = 720, H = 330, PADL = 10, PADR = 96, PADT = 22, PADB = 22;
 
+  /* ---------- ngôn ngữ: chữ trong hình theo html[lang] (app.js đặt vi / en) ---------- */
+  const isEN = () => document.documentElement.lang === 'en';
+  const L = (vi, en) => (isEN() ? en : vi);
+
   /* ---------- dữ liệu nến ---------- */
   function rng(seed) {
     let s = seed >>> 0 || 7;
@@ -323,7 +327,7 @@
       let f2 = -1; for (let i = 30; i < d.c.length - 3; i++) if (d.c[i].c > hh && !d.storm[i]) { f2 = i; break; }
       const out = [];
       if (f1 > 0) out.push({ t: 'label', i: f1, text: ['⚡ 1st BREAK', 'BUY · 71'], kind: 'buy' });
-      out.push({ t: 'ring', i: 29, y: 98.9, r: 12 }, { t: 'text', i: 29, y: 96.9, text: 'quét thanh khoản', color: 'var(--kz-gold)' });
+      out.push({ t: 'ring', i: 29, y: 98.9, r: 12 }, { t: 'text', i: 29, y: 96.9, text: L('quét thanh khoản', 'liquidity sweep'), color: 'var(--kz-gold)' });
       if (f2 > 0) out.push({ t: 'bg', i: f2, dir: 1 }, { t: 'label', i: f2, side: 'dn', text: ['💎 2nd BREAK', 'BUY A · 80'], kind: 'buy' });
       return out;
     },
@@ -336,7 +340,7 @@
       const i = 26, b = d.c[i], lim = (b.h + b.l) / 2;
       let fill = -1; for (let k = i + 1; k < d.c.length; k++) if (d.c[k].l <= lim) { fill = k; break; }
       const out = [{ t: 'label', i, side: 'dn', text: ['⚡ 1st BREAK', 'BUY · 78', '⏳ LIMIT 50%'], kind: 'buy', noEntry: true }, { t: 'hline', i0: i, i1: Math.max(fill, i + 6), y: lim, text: 'LIMIT 50%' }];
-      if (fill > 0) out.push({ t: 'ring', i: fill, y: lim, r: 10 }, { t: 'bg', i: fill, dir: 1 }, { t: 'text', i: fill + 1, y: lim - 2.2, text: 'khớp lệnh', color: 'var(--kz-gold)' });
+      if (fill > 0) out.push({ t: 'ring', i: fill, y: lim, r: 10 }, { t: 'bg', i: fill, dir: 1 }, { t: 'text', i: fill + 1, y: lim - 2.2, text: L('khớp lệnh', 'filled'), color: 'var(--kz-gold)' });
       return out;
     },
   };
@@ -359,7 +363,7 @@
     marks: (d) => {
       const top = d.c[15].l, bot = d.c[13].h, r = clear(d, 30, 1);
       return [
-        { t: 'zone', i0: 14, i1: r + 1, top, bot, text: 'FVG của nhịp đẩy' },
+        { t: 'zone', i0: 14, i1: r + 1, top, bot, text: L('FVG của nhịp đẩy', 'impulse FVG') },
         { t: 'label', i: 14, side: 'dn', text: ['⚡ 1st BREAK'], kind: 'buy' },
         { t: 'bg', i: r, dir: 1 },
         { t: 'label', i: r, text: ['🔁 RETEST', 'BUY · 72 · Q48'], kind: 'smc' },
@@ -374,7 +378,7 @@
       const pl = Math.min(...d.c.slice(18, 27).map((b) => b.l));
       const ph = Math.max(...d.c.slice(24, 30).map((b) => b.h));
       let m = -1; for (let i = 31; i < d.c.length; i++) if (d.c[i].c > ph && !d.storm[i]) { m = i; break; }
-      const out = [{ t: 'hline', i0: 20, i1: 31, y: pl, text: 'đáy hồi', color: 'var(--kz-muted)' }, { t: 'ring', i: 30, y: d.c[30].l + 0.3, r: 11 }, { t: 'text', i: 30, y: d.c[30].l - 1.6, text: 'quét đáy', color: 'var(--kz-gold)' }, { t: 'hline', i0: 25, i1: m > 0 ? m : 36, y: ph, text: 'MSS', color: 'var(--kz-cyan)' }];
+      const out = [{ t: 'hline', i0: 20, i1: 31, y: pl, text: L('đáy hồi', 'pullback low'), color: 'var(--kz-muted)' }, { t: 'ring', i: 30, y: d.c[30].l + 0.3, r: 11 }, { t: 'text', i: 30, y: d.c[30].l - 1.6, text: L('quét đáy', 'low swept'), color: 'var(--kz-gold)' }, { t: 'hline', i0: 25, i1: m > 0 ? m : 36, y: ph, text: 'MSS', color: 'var(--kz-cyan)' }];
       if (m > 0) out.push({ t: 'bg', i: m, dir: 1 }, { t: 'label', i: m, text: ['💧 SWEEP', 'BUY · 63 · Q45'], kind: 'smc' });
       return out;
     },
@@ -389,7 +393,7 @@
       let br = -1; for (let i = 18; i < d.c.length; i++) if (d.c[i].c > top) { br = i; break; }
       const rt = clear(d, br + 3, 1);
       return [
-        { t: 'zone', i0: 16, i1: rt + 1, top, bot, text: 'FVG giảm → bị xuyên qua → thành hỗ trợ', color: 'var(--kz-violet)' },
+        { t: 'zone', i0: 16, i1: rt + 1, top, bot, text: L('FVG giảm → bị xuyên qua → thành hỗ trợ', 'bearish FVG → closed through → support'), color: 'var(--kz-violet)' },
         br > 0 ? { t: 'ring', i: br, y: d.c[br].c, r: 10 } : null,
         { t: 'bg', i: rt, dir: 1 },
         { t: 'label', i: rt, text: ['⇄ IFVG', 'BUY · 69 · Q31'], kind: 'smc' },
@@ -423,8 +427,8 @@
       const e = clear(d, 14, 1), b = d.c[e], p = planAt(d, e, 24, 1), r = p.tp1 - p.entry;
       let t1 = -1, t2 = -1; for (let i = e + 1; i < d.c.length; i++) { if (t1 < 0 && d.c[i].h >= p.tp1) t1 = i; if (t2 < 0 && d.c[i].h >= p.tp2) t2 = i; }
       const out = [{ t: 'bg', i: e, dir: 1 }, { t: 'label', i: e, text: ['☀ SUNNY', 'BUY · 77'], kind: 'buy' }, p];
-      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.35, text: 'TP1 · chốt 60%', kind: 'win' }, { t: 'hline', i0: t1, i1: Math.min(t2 > 0 ? t2 : e + 24, d.c.length - 6), y: p.entry + r * 0.04, text: 'SL → Entry', color: 'var(--kz-gold)' });
-      if (t2 > 0) out.push({ t: 'tag', i: t2, y: p.tp2 + r * 0.35, text: 'TP2 · 40% còn lại', kind: 'win' });
+      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.35, text: L('TP1 · chốt 60%', 'TP1 · close 60%'), kind: 'win' }, { t: 'hline', i0: t1, i1: Math.min(t2 > 0 ? t2 : e + 24, d.c.length - 6), y: p.entry + r * 0.04, text: 'SL → Entry', color: 'var(--kz-gold)' });
+      if (t2 > 0) out.push({ t: 'tag', i: t2, y: p.tp2 + r * 0.35, text: L('TP2 · 40% còn lại', 'TP2 · remaining 40%'), kind: 'win' });
       return out;
     },
   };
@@ -456,11 +460,28 @@
 
   /* ---------- vẽ khi cuộn tới ---------- */
   const figs = [...document.querySelectorAll('.gfig[data-fig]')];
-  const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: f.dataset.caption }, sc)); f.dataset.done = '1'; } };
+  const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: isEN() ? f.dataset.captionEn || f.dataset.caption : f.dataset.caption }, sc)); f.dataset.done = '1'; } };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }), { rootMargin: '400px' });
     figs.forEach((f) => io.observe(f));
   } else figs.forEach(draw);
+
+  /* ---------- Đổi ngôn ngữ: vẽ lại hình đã hiện, đổi tiêu đề trang và các thuộc tính title / aria-label ---------- */
+  const viTitle = document.title;
+  const attrEN = window.KZ_GUIDE_ATTR_EN || {};
+  const attrEls = [];
+  document.querySelectorAll('[title], [aria-label]').forEach((e) => ['title', 'aria-label'].forEach((a) => {
+    const v = e.getAttribute(a);
+    if (v && attrEN[v]) attrEls.push([e, a, v]);
+  }));
+  const applyGuideLang = () => {
+    const en = isEN();
+    document.title = en && window.KZ_GUIDE_TITLE_EN ? window.KZ_GUIDE_TITLE_EN : viTitle;
+    attrEls.forEach(([e, a, v]) => e.setAttribute(a, en ? attrEN[v] : v));
+    figs.forEach((f) => { if (f.dataset.done) { delete f.dataset.done; draw(f); } });
+  };
+  applyGuideLang();
+  window.addEventListener('ult:lang', applyGuideLang);
 
   /* ---------- Video YouTube (bấm mới tải) ---------- */
   document.querySelectorAll('.vid[data-yt]').forEach((v) => {
@@ -486,6 +507,6 @@
   /* ---------- Copy JSON mẫu ---------- */
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const t = document.getElementById(b.dataset.copy);
-    if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = '✓ Đã sao chép'; setTimeout(() => (b.textContent = o), 2000); });
+    if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = L('✓ Đã sao chép', '✓ Copied'); setTimeout(() => (b.textContent = o), 2000); });
   }));
 })();

@@ -97,6 +97,8 @@
     return 'vi';
   })();
 
+  // Trang hướng dẫn nạp thêm từ điển EN riêng (assets/guide-en.js)
+  if (window.KZ_GUIDE_EN) Object.assign(EN_UI, window.KZ_GUIDE_EN);
   const viCache = new Map();
   const langBtn = document.getElementById('kzLang');
 
