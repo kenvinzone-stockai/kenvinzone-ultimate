@@ -182,3 +182,14 @@
 /* Bản tiếng Anh: chữ do CSS tạo ra */
 html[lang="en"] .vid.soon::before { content: 'COMING SOON'; }
 @media (max-width: 640px) { html[lang="en"] .gfig figcaption::before { content: '↔ Swipe to see the whole figure · '; } }
+
+/* ---------- Quy trình 4 bước: hình 10.1 sáng lần lượt từng vùng, đồng bộ với 4 thẻ ---------- */
+.pb-phase { opacity: 0; transition: opacity .35s ease; }
+.pb-phase.pb-1 { fill: var(--kz-storm); }
+.pb-phase.pb-2 { fill: var(--kz-gold); }
+.pb-phase.pb-3 { fill: var(--kz-cyan); }
+.pb-phase.pb-4 { fill: var(--kz-rose); }
+.pb-steps > div { transition: border-color .35s ease, box-shadow .35s ease, transform .35s ease; cursor: default; }
+.pb-steps > div.on { border-color: var(--kz-gold); box-shadow: 0 0 0 2px rgba(243, 190, 98, .35), 0 14px 30px -18px rgba(243, 190, 98, .55); transform: translateY(-2px); }
+.pb-wrap[data-show="1"] .pb-1, .pb-wrap[data-show="2"] .pb-2, .pb-wrap[data-show="3"] .pb-3, .pb-wrap[data-show="4"] .pb-4 { opacity: .2; }
+.pbfig figcaption { margin-bottom: 4px; }

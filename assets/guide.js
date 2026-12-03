@@ -112,6 +112,8 @@
         }
       }
     }
+    // vùng của từng bước (hình Quy trình 4 bước) — sáng lần lượt bằng CSS
+    marks.filter((m) => m.t === 'phase').forEach((m) => el('rect', { x: X(m.i0) - cw / 2, y: PADT - 10, width: X(m.i1) - X(m.i0) + cw, height: H - PADT - PADB + 20, rx: 8, class: 'pb-phase pb-' + m.n }, lay.bg));
     marks.filter((m) => m.t === 'bg').forEach((m) => el('rect', { x: X(m.i) - cw * 0.7, y: PADT - 8, width: cw * 1.4, height: H - PADT - PADB + 16, fill: m.dir > 0 ? C.up : C.dn, opacity: 0.13 }, lay.bg));
 
     // mây Kumo giữa T-SL1 và T-SL2
@@ -445,6 +447,35 @@
     },
   };
 
+  const PB_SEED = 141;
+  // 14) Quy trình 4 bước: một lệnh trọn vẹn từ lúc chờ trời quang tới khi ✕ T-SL2 đóng phần còn lại
+  S.playbook = {
+    candles: build(100, [[12, 104, 0.5], [16, 103, 0.9], [6, 106.2, 0.4], [8, 108.1, 0.25], [5, 107.6, 0.3], [5, 105.8, 0.4], [2, 106.1, 0.4]], PB_SEED),
+    marks: (d) => {
+      const e = clear(d, 26, 1);
+      let sIn = e - 1; while (sIn > 10 && !d.storm[sIn]) sIn--; while (sIn > 10 && d.storm[sIn - 1]) sIn--;
+      const p = planAt(d, e, 30, 1), r = p.tp1 - p.entry;
+      let t1 = -1, x = -1;
+      for (let i = e + 1; i < d.c.length; i++) { if (t1 < 0 && d.c[i].h >= p.tp1) t1 = i; if (t1 > 0 && i > t1 && d.t2.dir[i] === -1 && d.t2.dir[i - 1] === 1) { x = i; break; } }
+      const end = x > 0 ? x : d.c.length - 3;
+      p.end = end;
+      const R = x > 0 ? 0.6 + 0.4 * (d.c[x].c - p.entry) / r : 0;
+      const mid = Math.round((sIn + e) / 2);
+      const out = [
+        { t: 'phase', n: 1, i0: sIn, i1: e - 1 }, { t: 'phase', n: 2, i0: e - 1, i1: e + 1 },
+        { t: 'phase', n: 3, i0: e + 1, i1: t1 > 0 ? t1 : end }, { t: 'phase', n: 4, i0: Math.max(t1 + 1, end - 3), i1: end },
+        { t: 'label', i: sIn, side: 'dn', text: ['⛈ STORM IN'], kind: 'gray' },
+        { t: 'bg', i: e, dir: 1 }, { t: 'label', i: e, text: ['⚡ 1st BREAK', 'BUY A · 82'], kind: 'buy' }, p,
+        { t: 'note', n: 1, i: mid, y: Math.max(...d.c.slice(sIn, e).map((b) => b.h)) + r * 0.5 },
+        { t: 'note', n: 2, i: e, y: d.c[e].h + r * 0.45 },
+        { t: 'note', n: 3, i: e + 6, y: p.sl - r * 0.32 },
+      ];
+      if (t1 > 0) out.push({ t: 'tag', i: t1, y: p.tp1 + r * 0.62, text: L('TP1 · chốt 60% · SL → Entry', 'TP1 · close 60% · SL → Entry'), kind: 'win' }, { t: 'hline', i0: t1, i1: end, y: p.entry + r * 0.04, color: 'var(--kz-gold)' });
+      if (x > 0) out.push({ t: 'x', i: x, y: d.c[x].c, kind: 'win' }, { t: 'text', i: x, y: d.c[x].l - r * 0.95, text: L('✕ T-SL2 · cả lệnh ', '✕ T-SL2 · whole trade ') + (R >= 0 ? '+' : '') + R.toFixed(2) + 'R', color: 'var(--g-up)' }, { t: 'note', n: 4, i: x, y: d.c[x].l - r * 0.35 });
+      return out;
+    },
+  };
+
   // 13) Tín hiệu bị chặn trong mây
   S.blocked = {
     t1: [14, 6.5],
@@ -482,6 +513,23 @@
   };
   applyGuideLang();
   window.addEventListener('ult:lang', applyGuideLang);
+
+  /* ---------- Quy trình 4 bước: tự chạy lần lượt ①→④ (3 giây / bước), rê chuột / chạm vào thẻ để xem bước đó ---------- */
+  document.querySelectorAll('.pb-wrap').forEach((w) => {
+    const cards = [...w.querySelectorAll('.pb-steps > [data-step]')];
+    let step = 0, timer = null, hold = false;
+    const show = (n) => { w.dataset.show = n; cards.forEach((c) => c.classList.toggle('on', c.dataset.step === String(n))); };
+    const tick = () => { if (!hold) { step = step % 4 + 1; show(step); } };
+    const start = () => { if (!timer && !matchMedia('(prefers-reduced-motion: reduce)').matches) { tick(); timer = setInterval(tick, 3000); } };
+    const stop = () => { clearInterval(timer); timer = null; };
+    cards.forEach((c) => {
+      c.addEventListener('mouseenter', () => { hold = true; show(c.dataset.step); });
+      c.addEventListener('mouseleave', () => { hold = false; });
+      c.addEventListener('click', () => { hold = !hold || w.dataset.show !== c.dataset.step; show(c.dataset.step); step = +c.dataset.step; });
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold: 0.3 }).observe(w);
+    else start();
+  });
 
   /* ---------- Video YouTube (bấm mới tải) ---------- */
   document.querySelectorAll('.vid[data-yt]').forEach((v) => {
