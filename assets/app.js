@@ -56,6 +56,7 @@
     'hero.c4': '①②③④ DUAL-1234 Scalper',
     'hero.cta1': 'Claim 3-Day Free Trial →',
     'hero.cta2': 'Configure Your Preset ↓',
+    'hero.tv': 'View on TradingView ↗',
     'hero.t1': '✓ Bar-Close Confirmed (No-Repaint)',
     'hero.t2': '✓ Works on TradingView Basic (1 Slot)',
     'hero.t3': '✓ V16 JSON Webhook Ready',
