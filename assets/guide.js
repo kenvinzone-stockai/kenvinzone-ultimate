@@ -1,23 +1,18 @@
-/* =====================================================================
-   KZ ULTIMATE — USER GUIDE ILLUSTRATIONS
-   Vẽ minh họa từng loại tín hiệu bằng SVG (tự đổi màu theo Dark/Light).
-   Mỗi <figure class="gfig" data-fig="..."> được vẽ từ một kịch bản bên dưới.
-   ===================================================================== */
+
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
   const W = 720, H = 330, PADL = 10, PADR = 96, PADT = 22, PADB = 22;
 
-  /* ---------- ngôn ngữ: chữ trong hình theo html[lang] (app.js đặt vi / en) ---------- */
+  
   const isEN = () => document.documentElement.lang === 'en';
   const L = (vi, en) => (isEN() ? en : vi);
 
-  /* ---------- dữ liệu nến ---------- */
+  
   function rng(seed) {
     let s = seed >>> 0 || 7;
     return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return (s % 100000) / 100000; };
   }
-  // segs: [[số nến, giá đích, độ nhiễu]]
   function build(start, segs, seed, mods) {
     const r = rng(seed); let p = start; const c = [];
     segs.forEach(([n, tgt, vol]) => {
@@ -37,7 +32,6 @@
     });
     return c;
   }
-  // trailing kiểu SuperTrend (đủ giống Super Pivot để minh họa)
   function trail(c, len, mult) {
     const line = [], dir = []; let atr = 0, up = 0, dn = 0, d = 1;
     c.forEach((b, i) => {
@@ -68,7 +62,7 @@
     return { c, t1, t2, storm, flips1, flips2 };
   }
 
-  /* ---------- SVG helpers ---------- */
+  
   function el(tag, attrs, parent) {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]);
@@ -82,7 +76,6 @@
     const d = analyse(sc);
     const c = d.c, n = c.length;
     const marks = typeof sc.marks === 'function' ? sc.marks(d) : sc.marks || [];
-    // phạm vi giá
     let lo = Infinity, hi = -Infinity;
     const take = (v) => { if (v !== undefined && v !== null && isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } };
     c.forEach((b) => { take(b.h); take(b.l); });
@@ -99,7 +92,6 @@
 
     const lay = { bg: el('g', {}, svg), cloud: el('g', {}, svg), zone: el('g', {}, svg), plan: el('g', {}, svg), lines: el('g', {}, svg), candles: el('g', {}, svg), marks: el('g', {}, svg) };
 
-    // nền vùng bão + nền Entry
     if (sc.storm !== false) {
       let s0 = -1;
       for (let i = 0; i <= n; i++) {
@@ -112,11 +104,9 @@
         }
       }
     }
-    // vùng của từng bước (hình Quy trình 4 bước) — sáng lần lượt bằng CSS
     marks.filter((m) => m.t === 'phase').forEach((m) => el('rect', { x: X(m.i0) - cw / 2, y: PADT - 10, width: X(m.i1) - X(m.i0) + cw, height: H - PADT - PADB + 20, rx: 8, class: 'pb-phase pb-' + m.n }, lay.bg));
     marks.filter((m) => m.t === 'bg').forEach((m) => el('rect', { x: X(m.i) - cw * 0.7, y: PADT - 8, width: cw * 1.4, height: H - PADT - PADB + 16, fill: m.dir > 0 ? C.up : C.dn, opacity: 0.13 }, lay.bg));
 
-    // mây Kumo giữa T-SL1 và T-SL2
     if (sc.lines !== false && sc.cloud !== false) {
       for (let i = 7; i < n; i++) {
         const a1 = d.t1.line[i - 1], b1 = d.t1.line[i], a2 = d.t2.line[i - 1], b2 = d.t2.line[i];
@@ -125,7 +115,6 @@
         el('polygon', { points: `${X(i - 1)},${Y(a1)} ${X(i)},${Y(b1)} ${X(i)},${Y(b2)} ${X(i - 1)},${Y(a2)}`, fill: col, opacity: d.storm[i] ? 0.3 : 0.17 }, lay.cloud);
       }
     }
-    // đường trailing
     if (sc.lines !== false) {
       const seg = (arr, dir, cls, from) => {
         let path = '';
@@ -153,13 +142,11 @@
       draw(d.t1, 't1');
       seg;
     }
-    // EMA (cho SUNNY)
     if (sc.ema) {
       const e = ema(c, sc.ema[0]);
       el('path', { d: e.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(''), class: 'g-ema' }, lay.lines);
       txt(lay.lines, X(9), Y(e[9]) + 16, sc.ema[1], { class: 'g-small', fill: C.gold, 'text-anchor': 'middle' });
     }
-    // nến
     const entryBars = new Set(marks.filter((m) => m && (m.t === 'bg' || (m.t === 'label' && /buy|sell|smc/.test(m.kind || (m.side === 'dn' ? 'sell' : 'buy')) && !m.noEntry))).map((m) => m.i));
     c.forEach((b, i) => {
       const up = b.c >= b.o, x = X(i), ent = entryBars.has(i), dim = !ent && sc.dim !== false && d.storm[i] && sc.storm !== false;
@@ -170,14 +157,12 @@
       el('rect', { x: x - cw * 0.32, y: y1, width: cw * 0.64, height: Math.max(1.2, y2 - y1), fill: col, rx: 1 }, gg);
     });
 
-    // nhãn giá trailing
     if (sc.lines !== false && sc.tags !== false) {
       const i = n - 1;
       priceTag(lay.marks, W - PADR + 6, Y(d.t1.line[i]), 'T-SL1', d.t1.dir[i] > 0 ? C.up : C.dn);
       if (sc.t2Show !== false) priceTag(lay.marks, W - PADR + 6, Y(d.t2.line[i]), 'T-SL2', d.t2.dir[i] > 0 ? C.up : C.dn, true);
     }
 
-    // các đánh dấu
     const notes = [];
     marks.forEach((m) => {
       if (m.i !== undefined && (m.i < 0 || m.i >= n)) return;
@@ -260,15 +245,13 @@
     ln(m.tp2, C.up, '2R · TP2');
   }
 
-  /* ---------- kịch bản minh họa ---------- */
+  
   const S = {};
-  // nến đầu tiên từ `from` mà trời quang theo hướng dir (2 đường cùng chiều, giá ngoài mây)
   const clear = (d, from, dir) => { for (let i = Math.max(from, 8); i < d.c.length; i++) if (!d.storm[i] && d.t1.dir[i] === dir && d.t2.dir[i] === dir) return i; return -1; };
   const lastFlip = (arr, dir, from) => { for (let i = from || 0; i < arr.length; i++) if (arr[i] === dir && arr[i - 1] !== dir && i > 4) return i; return -1; };
 
   const planAt = (d, e, len, dir) => { const b = d.c[e], sl = d.t1.line[e], r = (b.c - sl) * dir; return { t: 'plan', i: e, end: e + len, entry: b.c, sl, tp1: b.c + dir * r, tp2: b.c + 2 * dir * r }; };
 
-  // 1) Giải phẫu biểu đồ
   S.anatomy = {
     candles: build(100, [[16, 92, 1.2], [14, 94, 1.3], [26, 112, 1.1], [10, 109, 1.0], [14, 118, 1.0]], 11),
     marks: (d) => {
@@ -290,7 +273,6 @@
     },
   };
 
-  // 2) Mây bão & thoát mây
   S.storm = {
     candles: build(100, [[18, 112, 1.0], [26, 110, 1.5], [18, 123, 1.0]], 21),
     marks: (d) => {
@@ -304,7 +286,6 @@
     },
   };
 
-  // 3) 1st BREAK
   S.break1 = {
     candles: build(120, [[22, 104, 1.1], [8, 101, 1.0], [6, 106, 0.9], [18, 118, 1.0]], 31),
     marks: (d) => {
@@ -319,14 +300,12 @@
     },
   };
 
-  // 4) 2nd BREAK: 1st BREAK → nhịp hồi sâu làm T-SL1 ĐẢO XUỐNG (đường đỏ phía trên giá) → giá phá lên lại T-SL1 lần 2
-  //    trong cùng chu kỳ EMA144/200 tăng = 2nd BREAK (💎 khi trước đó có cú quét thanh khoản)
   S.break2 = {
     candles: build(100, [[12, 96, 1.0], [10, 107, 1.0], [9, 99.5, 1.0], [4, 100.5, 0.8], [18, 117, 1.0]], 41, { 35: { l: 98.2 } }),
     marks: (d) => {
-      const f1 = lastFlip(d.t1.dir, 1, 8);                  // T-SL1 đảo lên lần 1
-      const fd = lastFlip(d.t1.dir, -1, f1 + 1);            // T-SL1 đảo xuống trong nhịp hồi
-      const f2 = clear(d, lastFlip(d.t1.dir, 1, fd + 1), 1); // phá lên lại lần 2
+      const f1 = lastFlip(d.t1.dir, 1, 8);
+      const fd = lastFlip(d.t1.dir, -1, f1 + 1);
+      const f2 = clear(d, lastFlip(d.t1.dir, 1, fd + 1), 1);
       let x1 = -1; for (let i = f1 + 1; i < fd; i++) if (d.t2.dir[i] < 0) { x1 = i; break; }
       const out = [];
       if (f1 > 0) out.push({ t: 'label', i: f1, text: ['⚡ 1st BREAK', 'BUY · 71'], kind: 'buy' });
@@ -338,22 +317,20 @@
     },
   };
 
-  // 5) Pullback cho nến Break dài
   S.pullback = {
     candles: build(110, [[20, 100, 1.0], [6, 101, 0.8], [1, 108.5, 0.4], [5, 104.6, 0.9], [14, 113, 1.0]], 51, { 26: { o: 101, c: 108.6, h: 109, l: 100.8 } }),
     marks: (d) => {
       const i = 26, b = d.c[i], lim = (b.h + b.l) / 2;
       let fill = -1; for (let k = i + 1; k < d.c.length; k++) if (d.c[k].l <= lim) { fill = k; break; }
-      const out = [{ t: 'label', i, side: 'dn', text: ['⚡ 1st BREAK', 'BUY · 78', '⏳ LIMIT 50%'], kind: 'buy', noEntry: true }, { t: 'hline', i0: i, i1: Math.max(fill, i + 6), y: lim, text: 'LIMIT 50%' }];
+      const out = [{ t: 'label', i, side: 'dn', text: ['⚡ 1st BREAK', 'BUY · 78', '⏳ LIMIT'], kind: 'buy', noEntry: true }, { t: 'hline', i0: i, i1: Math.max(fill, i + 6), y: lim, text: 'LIMIT 50%' }];
       if (fill > 0) out.push({ t: 'ring', i: fill, y: lim, r: 10 }, { t: 'bg', i: fill, dir: 1 }, { t: 'text', i: fill + 1, y: lim - 2.2, text: L('khớp lệnh', 'filled'), color: 'var(--kz-gold)' });
       return out;
     },
   };
 
-  // 6) SUNNY
   S.sunny = {
     t1: [14, 6.5],
-    ema: [14, 'EMA nhanh'],
+    ema: [14, ''],
     candles: build(100, [[18, 112, 1.0], [8, 108.4, 1.0], [16, 119, 1.0]], 61),
     marks: (d) => {
       const e = ema(d.c, 14); let s = -1;
@@ -362,7 +339,6 @@
     },
   };
 
-  // 7) SMC RETEST
   S.retest = {
     candles: build(100, [[14, 97, 0.9], [1, 101.5, 0.3], [1, 104.6, 0.3], [9, 108, 0.9], [8, 103.6, 0.8], [14, 112, 0.9]], 71),
     marks: (d) => {
@@ -376,7 +352,6 @@
     },
   };
 
-  // 8) SMC SWEEP + MSS
   S.sweep = {
     candles: build(100, [[16, 110, 1.0], [8, 105.2, 0.9], [4, 106.4, 0.8], [3, 104.8, 0.8], [3, 108.4, 0.7], [12, 114, 0.9]], 81, { 30: { l: 102.4 } }),
     marks: (d) => {
@@ -389,7 +364,6 @@
     },
   };
 
-  // 9) SMC IFVG
   S.ifvg = {
     t1: [14, 6.5],
     candles: build(100, [[16, 111, 1.0], [1, 108.2, 0.3], [1, 105.6, 0.3], [5, 105.4, 0.7], [3, 111.4, 0.6], [4, 110.0, 0.6], [12, 116, 0.9]], 91),
@@ -406,7 +380,6 @@
     },
   };
 
-  // 10) BabyBump 1-4
   S.babybump = {
     candles: build(100, [[12, 96, 0.9], [14, 104, 1.0], [5, 101.6, 0.8], [10, 108, 0.9], [5, 105.6, 0.8], [12, 112, 0.9]], 101),
     marks: (d) => {
@@ -425,7 +398,6 @@
     },
   };
 
-  // 11) Quản lý lệnh: thắng
   S.manageWin = {
     candles: build(100, [[12, 97, 0.8], [8, 101, 0.8], [7, 104.4, 0.7], [5, 103.6, 0.6], [12, 109.6, 0.8], [6, 108.4, 0.8]], 111),
     marks: (d) => {
@@ -437,7 +409,6 @@
       return out;
     },
   };
-  // 12) Quản lý lệnh: quay xe trước TP1 → ✕ T-SL2
   S.manageCut = {
     candles: build(100, [[14, 98, 0.8], [8, 103, 0.8], [3, 103.8, 0.6], [6, 100.6, 0.7], [8, 99.4, 0.9]], 121),
     marks: (d) => {
@@ -451,7 +422,6 @@
   };
 
   const PB_SEED = 141;
-  // 14) Quy trình 4 bước: một lệnh trọn vẹn từ lúc chờ trời quang tới khi ✕ T-SL2 đóng phần còn lại
   S.playbook = {
     candles: build(100, [[12, 104, 0.5], [16, 103, 0.9], [6, 106.2, 0.4], [8, 108.1, 0.25], [5, 107.6, 0.3], [5, 105.8, 0.4], [2, 106.1, 0.4]], PB_SEED),
     marks: (d) => {
@@ -479,7 +449,6 @@
     },
   };
 
-  // 13) Tín hiệu bị chặn trong mây
   S.blocked = {
     t1: [14, 6.5],
     candles: build(100, [[16, 110, 0.9], [22, 108, 1.4], [10, 116, 0.9]], 131),
@@ -492,7 +461,7 @@
   };
 
 
-  /* ---------- vẽ khi cuộn tới ---------- */
+  
   const figs = [...document.querySelectorAll('.gfig[data-fig]')];
   const draw = (f) => { const sc = S[f.dataset.fig]; if (sc && !f.dataset.done) { render(f, Object.assign({ caption: isEN() ? f.dataset.captionEn || f.dataset.caption : f.dataset.caption }, sc)); f.dataset.done = '1'; } };
   if ('IntersectionObserver' in window) {
@@ -500,7 +469,7 @@
     figs.forEach((f) => io.observe(f));
   } else figs.forEach(draw);
 
-  /* ---------- Đổi ngôn ngữ: vẽ lại hình đã hiện, đổi tiêu đề trang và các thuộc tính title / aria-label ---------- */
+  
   const viTitle = document.title;
   const attrEN = window.KZ_GUIDE_ATTR_EN || {};
   const attrEls = [];
@@ -517,7 +486,7 @@
   applyGuideLang();
   window.addEventListener('ult:lang', applyGuideLang);
 
-  /* ---------- Quy trình 4 bước: tự chạy lần lượt ①→④ (3 giây / bước), rê chuột / chạm vào thẻ để xem bước đó ---------- */
+  
   document.querySelectorAll('.pb-wrap').forEach((w) => {
     const cards = [...w.querySelectorAll('.pb-steps > [data-step]')];
     let step = 0, timer = null, hold = false;
@@ -534,7 +503,7 @@
     else start();
   });
 
-  /* ---------- Video YouTube (bấm mới tải) ---------- */
+  
   document.querySelectorAll('.vid[data-yt]').forEach((v) => {
     const id = v.dataset.yt.trim();
     if (!id) { v.classList.add('soon'); return; }
@@ -545,7 +514,7 @@
     }, { once: true });
   });
 
-  /* ---------- Mục lục: đánh dấu mục đang xem ---------- */
+  
   const toc = [...document.querySelectorAll('.guide-toc a[href^="#"]')];
   const secs = toc.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if (secs.length && 'IntersectionObserver' in window) {
@@ -555,7 +524,7 @@
     secs.forEach((s) => io2.observe(s));
   }
 
-  /* ---------- Copy JSON mẫu ---------- */
+  
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
     const t = document.getElementById(b.dataset.copy);
     if (t && navigator.clipboard) navigator.clipboard.writeText(t.textContent.trim()).then(() => { const o = b.textContent; b.textContent = L('✓ Đã sao chép', '✓ Copied'); setTimeout(() => (b.textContent = o), 2000); });
