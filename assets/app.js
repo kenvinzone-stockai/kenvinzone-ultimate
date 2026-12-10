@@ -314,7 +314,12 @@
       const m = MODES[key] || MODES.ultimate;
       if (fusionStatus) fusionStatus.textContent = m.status;
       if (fusionNote) fusionNote.textContent = m.note;
-      fusionBtns.forEach((b) => b.classList.toggle('active', b.dataset.fmode === key));
+      fusionBtns.forEach((b) => {
+        const on = b.dataset.fmode === key;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
 
       const stormBand = m.showStorm
         ? `<rect x="26" y="138" width="136" height="84" rx="8" fill="rgba(138,147,166,0.16)" stroke="rgba(138,147,166,0.45)" stroke-dasharray="4 4"/>
@@ -378,6 +383,13 @@
     }
 
     fusionBtns.forEach((b) => b.addEventListener('click', () => renderFusion(b.dataset.fmode)));
+    // Bàn phím cho tablist: mũi tên trái/phải, Home/End
+    fusionBtns.forEach((b, i) => b.addEventListener('keydown', (e) => {
+      const n = fusionBtns.length; let k = -1;
+      if (e.key === 'ArrowRight') k = (i + 1) % n; else if (e.key === 'ArrowLeft') k = (i - 1 + n) % n;
+      else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = n - 1;
+      if (k < 0) return; e.preventDefault(); fusionBtns[k].focus(); renderFusion(fusionBtns[k].dataset.fmode);
+    }));
     renderFusion('ultimate');
   }
 
@@ -970,6 +982,8 @@
       }
       if (cineLedgerCnt) cineLedgerCnt.textContent = st.ledger.length + ' sự kiện';
       if (cineBarFill) cineBarFill.style.width = (((curStep + 1) / totalSteps) * 100).toFixed(1) + '%';
+      const cineBarEl = $('#cineBar');
+      if (cineBarEl) { cineBarEl.setAttribute('aria-valuemax', String(totalSteps)); cineBarEl.setAttribute('aria-valuenow', String(curStep + 1)); cineBarEl.setAttribute('aria-valuetext', `Bước ${curStep + 1} / ${totalSteps}`); }
 
       if (cineDots) {
         cineDots.style.gridTemplateColumns = `repeat(${totalSteps}, 1fr)`;
@@ -1113,6 +1127,14 @@
         if (curStep < maxI) { curStep++; renderCinema(); }
         else { stopPlay(); }
       }, 1850);
+    });
+    // Tua bằng bàn phím: mũi tên, Home/End
+    $('#cineBar')?.addEventListener('keydown', (e) => {
+      const len = SCENARIOS[curSc].steps.length; let s = curStep;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') s = Math.min(len - 1, s + 1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') s = Math.max(0, s - 1);
+      else if (e.key === 'Home') s = 0; else if (e.key === 'End') s = len - 1; else return;
+      e.preventDefault(); stopPlay(); curStep = s; renderCinema();
     });
     $('#cineBar')?.addEventListener('click', (e) => {
       stopPlay();
