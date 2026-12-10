@@ -103,9 +103,9 @@
             <div class="ft-bar">
               <div class="ft-title"><span class="pulse-dot"></span><span class="mono">KZ AURORA × BABYBUMP V1.3</span></div>
               <div class="ft-tabs" role="tablist" aria-label="Chuyển chế độ chiến lược">
-                <button type="button" class="active" data-fmode="ultimate">👑 Ultimate</button>
-                <button type="button" data-fmode="aurora">💎 Aurora Pro</button>
-                <button type="button" data-fmode="babybump">⚡ BabyBump</button>
+                <button type="button" class="active" role="tab" aria-selected="true" data-fmode="ultimate">👑 Ultimate</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-fmode="aurora">💎 Aurora Pro</button>
+                <button type="button" role="tab" aria-selected="false" tabindex="-1" data-fmode="babybump">⚡ BabyBump</button>
               </div>
             </div>
             <div class="ft-canvas-wrap" id="fusionSvg"></div>
@@ -202,7 +202,7 @@
                 <span><i style="background:rgba(148,163,184,0.65);height:8px"></i>Mây Bão ⛈</span>
               </div>
             </div>
-            <div class="cinema-play-bar" id="cineBar" title="Bấm để tua nhanh">
+            <div class="cinema-play-bar" id="cineBar" title="Bấm để tua nhanh" role="slider" tabindex="0" aria-label="Tua kịch bản Cinema Replay" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1">
               <div class="cinema-play-fill" id="cineBarFill"></div>
             </div>
             <div class="cinema-dots" id="cineDots"></div>
